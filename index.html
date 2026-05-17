@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בדיקת הגנת פרטיות לעסקים | תיקון 13 | עו"ד אלון אלישע</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Heebo',sans-serif;background:#f5f7fa;min-height:100vh;color:#2d3748}
+
+        .header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:35px 20px 30px;text-align:center;color:#fff;position:relative}
+        .header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#e94560,#ff6b6b,#e94560)}
+        .header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(233,69,96,.2);border:1px solid rgba(233,69,96,.4);padding:6px 16px;border-radius:20px;font-size:.85em;margin-bottom:14px;color:#ff8a9e}
+        .header h1{font-size:2em;font-weight:800;margin-bottom:8px;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+        .header p{font-size:1.05em;opacity:.85;font-weight:300;max-width:520px;margin:0 auto;line-height:1.6}
+
+        .trust-bar{background:#fff;border-bottom:1px solid #e2e8f0;padding:12px 20px;display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
+        .trust-item{display:flex;align-items:center;gap:6px;font-size:.85em;color:#64748b;font-weight:500}
+
+        .progress-container{max-width:700px;margin:25px auto 0;padding:0 20px}
+        .progress-steps{display:flex;justify-content:space-between;position:relative}
+        .progress-steps::before{content:'';position:absolute;top:18px;left:40px;right:40px;height:3px;background:#e2e8f0;z-index:0}
+        .progress-fill{position:absolute;top:18px;right:40px;height:3px;background:linear-gradient(90deg,#e94560,#0f3460);z-index:1;transition:width .5s}
+        .step-indicator{display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2}
+        .step-circle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9em;transition:all .3s;background:#e2e8f0;color:#94a3b8}
+        .step-circle.active{background:linear-gradient(135deg,#e94560,#0f3460);color:#fff;box-shadow:0 3px 12px rgba(233,69,96,.3)}
+        .step-circle.done{background:#22c55e;color:#fff}
+        .step-label{font-size:.72em;color:#94a3b8;font-weight:500;transition:color .3s;text-align:center}
+        .step-label.active{color:#1a1a2e;font-weight:700}
+        .step-label.done{color:#22c55e}
+
+        .card{max-width:700px;margin:20px auto 40px;background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.06);padding:30px 28px}
+        .card-title{font-size:1.3em;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+        .card-subtitle{font-size:.9em;color:#64748b;margin-bottom:24px;line-height:1.5}
+
+        .form-group{margin-bottom:20px}
+        .form-group label{display:block;font-weight:600;font-size:.95em;margin-bottom:8px;color:#334155}
+        .form-group label .req{color:#e94560;margin-right:2px}
+        input[type=text],input[type=email],input[type=number],select{width:100%;padding:12px 16px;border:2px solid #e2e8f0;border-radius:10px;font-family:'Heebo',sans-serif;font-size:1em;transition:border-color .2s;background:#fafbfc}
+        input:focus,select:focus{outline:none;border-color:#0f3460;background:#fff}
+
+        .options-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+        .option-btn{padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;background:#fafbfc;cursor:pointer;font-family:'Heebo',sans-serif;font-size:.86em;font-weight:500;text-align:center;transition:all .2s;user-select:none}
+        .option-btn:hover{border-color:#cbd5e1;background:#f1f5f9}
+        .option-btn.selected{border-color:#0f3460;background:#eef2ff;color:#0f3460;font-weight:600}
+        .sensitive-badge{display:inline-block;background:#fee2e2;color:#dc2626;font-size:.7em;padding:1px 6px;border-radius:8px;margin-right:4px;font-weight:700}
+
+        .toggle-group{display:flex;gap:12px}
+        .toggle-btn{flex:1;padding:14px;border:2px solid #e2e8f0;border-radius:12px;background:#fafbfc;cursor:pointer;font-family:'Heebo',sans-serif;font-size:1em;font-weight:600;text-align:center;transition:all .2s}
+        .toggle-btn.selected-yes{border-color:#0f3460;background:#eef2ff;color:#0f3460}
+        .toggle-btn.selected-no{border-color:#22c55e;background:#f0fdf4;color:#16a34a}
+
+        .checkbox-list{display:flex;flex-direction:column;gap:12px}
+        .checkbox-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;transition:all .2s;user-select:none}
+        .checkbox-item:hover{background:#f8fafc}
+        .checkbox-item.checked{border-color:#22c55e;background:#f0fdf4}
+        .checkbox-box{width:22px;height:22px;border:2px solid #cbd5e1;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;font-size:.8em}
+        .checkbox-item.checked .checkbox-box{background:#22c55e;border-color:#22c55e;color:#fff}
+        .checkbox-text{font-size:.92em;font-weight:500;color:#334155}
+        .checkbox-law{font-size:.78em;color:#94a3b8;margin-top:2px}
+
+        .btn-row{display:flex;gap:12px;margin-top:28px}
+        .btn{padding:14px 28px;border:none;border-radius:12px;font-family:'Heebo',sans-serif;font-size:1em;font-weight:700;cursor:pointer;transition:all .2s}
+        .btn-primary{background:linear-gradient(135deg,#e94560,#c23152);color:#fff;flex:1;box-shadow:0 4px 15px rgba(233,69,96,.3)}
+        .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(233,69,96,.4)}
+        .btn-primary:disabled{background:#cbd5e1;box-shadow:none;cursor:not-allowed;transform:none}
+        .btn-secondary{background:#f1f5f9;color:#64748b}
+        .btn-secondary:hover{background:#e2e8f0}
+
+        .results-container{display:none}
+        .results-header{text-align:center;padding:30px 20px;border-radius:16px;margin-bottom:20px}
+        .results-header.risk-low{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #86efac}
+        .results-header.risk-medium{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid #fcd34d}
+        .results-header.risk-high{background:linear-gradient(135deg,#fff1f2,#fecdd3);border:2px solid #fca5a5}
+        .results-header.risk-critical{background:linear-gradient(135deg,#fef2f2,#fee2e2);border:2px solid #f87171}
+
+        .traffic-light{width:90px;height:90px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2.5em;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+        .traffic-light.green{background:#22c55e;box-shadow:0 0 30px rgba(34,197,94,.4)}
+        .traffic-light.yellow{background:#f59e0b;box-shadow:0 0 30px rgba(245,158,11,.4)}
+        .traffic-light.red{background:#ef4444;box-shadow:0 0 30px rgba(239,68,68,.4);animation:pulse-red 2s infinite}
+        @keyframes pulse-red{0%,100%{box-shadow:0 0 30px rgba(239,68,68,.4)}50%{box-shadow:0 0 50px rgba(239,68,68,.6)}}
+
+        .risk-score{font-size:2.8em;font-weight:900;line-height:1;margin-bottom:4px}
+        .risk-label{font-size:1.3em;font-weight:700;margin-bottom:6px}
+        .risk-sublabel{font-size:.9em;color:#64748b}
+
+        .risk-meter{max-width:400px;margin:20px auto 0;height:12px;border-radius:6px;background:linear-gradient(to left,#22c55e 0%,#f59e0b 40%,#ef4444 70%,#991b1b 100%);position:relative}
+        .risk-needle{position:absolute;top:-6px;width:24px;height:24px;background:#fff;border:3px solid #1a1a2e;border-radius:50%;transform:translateX(50%);transition:right 1s;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+
+        .dpo-verdict{margin:20px 0;padding:20px 24px;border-radius:14px;text-align:center}
+        .dpo-verdict.required{background:#fef2f2;border:2px solid #fca5a5}
+        .dpo-verdict.recommended{background:#fffbeb;border:2px solid #fcd34d}
+        .dpo-verdict.not-required{background:#f0fdf4;border:2px solid #86efac}
+        .dpo-verdict h3{font-size:1.15em;margin-bottom:6px}
+        .dpo-verdict p{font-size:.88em;color:#64748b;line-height:1.5}
+
+        .findings-section{margin-top:20px}
+        .finding-group{margin-bottom:16px}
+        .finding-group-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.05em;margin-bottom:10px;padding:10px 14px;border-radius:10px}
+        .finding-group-title.critical{background:#fef2f2;color:#dc2626}
+        .finding-group-title.warning{background:#fffbeb;color:#d97706}
+        .finding-group-title.ok{background:#f0fdf4;color:#16a34a}
+        .finding-card{padding:14px 16px;border-right:4px solid;background:#fafbfc;border-radius:0 10px 10px 0;margin-bottom:8px}
+        .finding-card.critical{border-color:#ef4444}
+        .finding-card.warning{border-color:#f59e0b}
+        .finding-card.ok{border-color:#22c55e}
+        .finding-title{font-weight:700;font-size:.95em;margin-bottom:4px}
+        .finding-desc{font-size:.85em;color:#64748b;margin-bottom:4px;line-height:1.5}
+        .finding-law{font-size:.78em;color:#0f3460;font-weight:600}
+
+        .cta-section{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);border-radius:16px;padding:30px 24px;text-align:center;color:#fff;margin-top:24px;position:relative;overflow:hidden}
+        .cta-section::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(233,69,96,.08) 0%,transparent 60%)}
+        .cta-badge{display:inline-block;background:rgba(233,69,96,.3);border:1px solid rgba(233,69,96,.5);padding:4px 14px;border-radius:20px;font-size:.8em;margin-bottom:14px;color:#ff8a9e;position:relative}
+        .cta-title{font-size:1.5em;font-weight:800;margin-bottom:10px;position:relative}
+        .cta-desc{font-size:.95em;opacity:.85;margin-bottom:8px;line-height:1.6;position:relative}
+        .cta-price{font-size:2.2em;font-weight:900;color:#ff8a9e;margin:16px 0 4px;position:relative}
+        .cta-price-note{font-size:.8em;opacity:.7;margin-bottom:20px;position:relative}
+        .cta-includes{text-align:right;max-width:400px;margin:0 auto 24px;position:relative}
+        .cta-include-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:.9em;opacity:.9}
+        .cta-include-item .check{color:#22c55e;font-weight:700;flex-shrink:0;margin-top:2px}
+        .btn-cta{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:14px;font-family:'Heebo',sans-serif;font-size:1.15em;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 6px 25px rgba(34,197,94,.35);transition:all .2s;position:relative}
+        .btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(34,197,94,.45)}
+        .cta-guarantee{margin-top:14px;font-size:.8em;opacity:.6;position:relative}
+
+        .dpo-cta{background:linear-gradient(135deg,#0f3460,#1a1a2e);border-radius:14px;padding:22px 20px;margin-top:16px;text-align:center;color:#fff;position:relative}
+        .dpo-cta h4{font-size:1.1em;margin-bottom:6px}
+        .dpo-cta p{font-size:.85em;opacity:.8;margin-bottom:12px;line-height:1.5}
+        .btn-dpo{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;font-family:'Heebo',sans-serif;font-size:.95em;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s}
+        .btn-dpo:hover{background:rgba(255,255,255,.25)}
+
+        .footer{text-align:center;padding:24px 20px;color:#94a3b8;font-size:.82em;line-height:1.6}
+        .footer a{color:#0f3460;text-decoration:none;font-weight:600}
+
+        @media(max-width:600px){
+            .header h1{font-size:1.5em}.header p{font-size:.92em}
+            .card{margin:16px 12px 30px;padding:22px 18px}
+            .options-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+            .option-btn{font-size:.8em;padding:8px 10px}
+            .trust-bar{gap:14px}.trust-item{font-size:.78em}
+            .step-label{font-size:.62em}
+            .risk-score{font-size:2.2em}
+            .cta-title{font-size:1.2em}.cta-price{font-size:1.8em}
+            .btn-row{flex-direction:column-reverse}.btn{width:100%;text-align:center}
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-badge">🛡️ בדיקה חינם · ללא התחייבות · 2 דקות</div>
+    <h1>האם העסק שלך מוגן?</h1>
+    <p>בדיקת עמידה בחוק הגנת הפרטיות ותיקון 13 — גלה אם אתה חשוף לעיצומים כספיים של עד 10% מהון הארגון</p>
+</div>
+
+<div class="trust-bar">
+    <div class="trust-item">⚖️ חוק הגנת הפרטיות תשמ"א-1981</div>
+    <div class="trust-item">📋 תיקון 13 (תשפ"ה-2024)</div>
+    <div class="trust-item">📅 בתוקף מ-14.8.2025</div>
+    <div class="trust-item">🔒 ללא שמירת מידע</div>
+</div>
+
+<div class="progress-container" id="progressContainer">
+    <div class="progress-steps">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        <div class="step-indicator"><div class="step-circle active" id="sc0">1</div><div class="step-label active" id="sl0">פרטי העסק</div></div>
+        <div class="step-indicator"><div class="step-circle" id="sc1">2</div><div class="step-label" id="sl1">מידע נאסף</div></div>
+        <div class="step-indicator"><div class="step-circle" id="sc2">3</div><div class="step-label" id="sl2">צד שלישי</div></div>
+        <div class="step-indicator"><div class="step-circle" id="sc3">4</div><div class="step-label" id="sl3">פעילות עיבוד</div></div>
+        <div class="step-indicator"><div class="step-circle" id="sc4">5</div><div class="step-label" id="sl4">מצב קיים</div></div>
+    </div>
+</div>
+
+<!-- STEP 0: BUSINESS -->
+<div class="card step-card" id="step0">
+    <div class="card-title">פרטי העסק שלך</div>
+    <div class="card-subtitle">נתחיל בכמה פרטים כדי להתאים את הבדיקה לסוג הפעילות שלך</div>
+    <div class="form-group">
+        <label><span class="req">*</span> שם העסק</label>
+        <input type="text" id="bizName" placeholder="לדוגמה: סטודיו לעיצוב גרפי">
+    </div>
+    <div class="form-group">
+        <label><span class="req">*</span> סוג העסק</label>
+        <select id="bizType">
+            <option value="">בחר סוג...</option>
+            <option value="ecommerce">חנות אונליין / מסחר אלקטרוני</option>
+            <option value="services">שירותים מקצועיים (רו"ח, עו"ד, יועצים)</option>
+            <option value="health">בריאות / רפואה / טיפולים</option>
+            <option value="finance">פיננסים / ביטוח</option>
+            <option value="realestate">נדל"ן / תיווך</option>
+            <option value="tech">טכנולוגיה / סטארטאפ</option>
+            <option value="retail">קמעונאות / מסעדנות</option>
+            <option value="education">חינוך / הדרכה</option>
+            <option value="public">גוף ציבורי / רשות מקומית / עמותה ציבורית</option>
+            <option value="other">אחר</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>כמה אנשים יש לך מידע עליהם (בערך)?</label>
+        <select id="bizScale">
+            <option value="small">עד 1,000</option>
+            <option value="medium">1,000 – 10,000</option>
+            <option value="large">10,000 – 100,000</option>
+            <option value="xlarge">מעל 100,000</option>
+        </select>
+    </div>
+    <div class="btn-row">
+        <button class="btn btn-primary" onclick="goStep(1)">המשך →</button>
+    </div>
+</div>
+
+<!-- STEP 1: DATA TYPES -->
+<div class="card step-card" id="step1" style="display:none">
+    <div class="card-title">איזה מידע אתה אוסף?</div>
+    <div class="card-subtitle">סמן את כל סוגי המידע שנמצאים אצלך — באקסל, במערכת, בטלפון, בכל מקום. אל תדאג מהמושגים — <strong>הכלי יקבע בשבילך</strong> מה רגיש ומה דורש הגנה מיוחדת.</div>
+
+    <div class="form-group">
+        <label>👤 פרטי זיהוי</label>
+        <div class="options-grid" id="gIdent">
+            <div class="option-btn" data-v="name" onclick="tog(this)">שם מלא</div>
+            <div class="option-btn" data-v="idnum" onclick="tog(this)">ת.ז.</div>
+            <div class="option-btn" data-v="address" onclick="tog(this)">כתובת</div>
+            <div class="option-btn" data-v="phone" onclick="tog(this)">טלפון</div>
+            <div class="option-btn" data-v="email" onclick="tog(this)">אימייל</div>
+            <div class="option-btn" data-v="photo" onclick="tog(this)">תמונה</div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>💰 פיננסי וכלכלי <span class="sensitive-badge">חשיפה גבוהה לקנס</span></label>
+        <div class="options-grid" id="gFin">
+            <div class="option-btn" data-v="cc" onclick="tog(this)"><span class="sensitive-badge">!</span>כרטיס אשראי</div>
+            <div class="option-btn" data-v="bank" onclick="tog(this)"><span class="sensitive-badge">!</span>חשבון בנק</div>
+            <div class="option-btn" data-v="income" onclick="tog(this)"><span class="sensitive-badge">!</span>הכנסה / מצב כלכלי</div>
+            <div class="option-btn" data-v="credit" onclick="tog(this)"><span class="sensitive-badge">!</span>נתוני אשראי</div>
+            <div class="option-btn" data-v="purchases" onclick="tog(this)">היסטוריית רכישות</div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>🏥 בריאות וגנטי <span class="sensitive-badge">חשיפה גבוהה לקנס</span></label>
+        <div class="options-grid" id="gHealth">
+            <div class="option-btn" data-v="medical" onclick="tog(this)"><span class="sensitive-badge">!</span>מידע רפואי</div>
+            <div class="option-btn" data-v="genetic" onclick="tog(this)"><span class="sensitive-badge">!</span>מידע גנטי</div>
+            <div class="option-btn" data-v="disability" onclick="tog(this)"><span class="sensitive-badge">!</span>מוגבלות</div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>🖐️ ביומטרי <span class="sensitive-badge">חשיפה גבוהה לקנס</span></label>
+        <div class="options-grid" id="gBio">
+            <div class="option-btn" data-v="fingerprint" onclick="tog(this)"><span class="sensitive-badge">!</span>טביעת אצבע</div>
+            <div class="option-btn" data-v="facerecog" onclick="tog(this)"><span class="sensitive-badge">!</span>זיהוי פנים</div>
+            <div class="option-btn" data-v="voice" onclick="tog(this)"><span class="sensitive-badge">!</span>הקלטת קול</div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>🌐 התנהגותי ומיקום</label>
+        <div class="options-grid" id="gBehav">
+            <div class="option-btn" data-v="browsing" onclick="tog(this)">היסטוריית גלישה</div>
+            <div class="option-btn" data-v="location" onclick="tog(this)"><span class="sensitive-badge">!</span>נתוני מיקום</div>
+            <div class="option-btn" data-v="prefs" onclick="tog(this)">העדפות</div>
+            <div class="option-btn" data-v="comms" onclick="tog(this)"><span class="sensitive-badge">!</span>תקשורת אישית</div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>📁 מידע רגיש אחר</label>
+        <div class="options-grid" id="gOther">
+            <div class="option-btn" data-v="opinions" onclick="tog(this)"><span class="sensitive-badge">!</span>דעות / אמונות / דת</div>
+            <div class="option-btn" data-v="sexual" onclick="tog(this)"><span class="sensitive-badge">!</span>נטייה מינית</div>
+            <div class="option-btn" data-v="ethnic" onclick="tog(this)"><span class="sensitive-badge">!</span>מוצא אתני / גזעי</div>
+            <div class="option-btn" data-v="minors" onclick="tog(this)"><span class="sensitive-badge">!</span>מידע על קטינים</div>
+            <div class="option-btn" data-v="criminal" onclick="tog(this)"><span class="sensitive-badge">!</span>הרשעות / חקירות</div>
+        </div>
+    </div>
+
+    <div class="form-group" style="margin-top:24px">
+        <label>מאיפה אתה אוסף מידע?</label>
+        <div class="options-grid" id="gSrc">
+            <div class="option-btn" data-v="website" onclick="tog(this)">🌐 אתר</div>
+            <div class="option-btn" data-v="whatsapp" onclick="tog(this)">💬 וואטסאפ</div>
+            <div class="option-btn" data-v="app" onclick="tog(this)">📱 אפליקציה</div>
+            <div class="option-btn" data-v="crm" onclick="tog(this)">💻 CRM</div>
+            <div class="option-btn" data-v="cameras" onclick="tog(this)">📷 מצלמות</div>
+            <div class="option-btn" data-v="excel" onclick="tog(this)">📊 אקסל</div>
+            <div class="option-btn" data-v="social" onclick="tog(this)">📣 רשתות חברתיות</div>
+            <div class="option-btn" data-v="phone" onclick="tog(this)">📞 טלפון</div>
+        </div>
+    </div>
+
+    <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goStep(0)">← חזור</button>
+        <button class="btn btn-primary" onclick="goStep(2)">המשך →</button>
+    </div>
+</div>
+
+<!-- STEP 2: THIRD PARTIES -->
+<div class="card step-card" id="step2" style="display:none">
+    <div class="card-title">העברת מידע לצד שלישי</div>
+    <div class="card-subtitle">האם אתה מעביר מידע של לקוחות לגורמים חיצוניים? (ספקי ענן, סליקה, שיווק, רו"ח וכו')</div>
+    <div class="form-group">
+        <div class="toggle-group">
+            <div class="toggle-btn" id="tYes" onclick="setTransfer(true)">✅ כן, מעביר לספקים</div>
+            <div class="toggle-btn" id="tNo" onclick="setTransfer(false)">🔒 לא, הכל פנימי</div>
+        </div>
+    </div>
+    <div id="vendorSec" style="display:none;margin-top:20px">
+        <div class="form-group">
+            <label>לאיזה ספקים?</label>
+            <div class="options-grid" id="gVendors">
+                <div class="option-btn" data-v="cloud" onclick="tog(this)">☁️ ענן (AWS/Google)</div>
+                <div class="option-btn" data-v="crm" onclick="tog(this)">📋 CRM</div>
+                <div class="option-btn" data-v="payment" onclick="tog(this)">💳 סליקה</div>
+                <div class="option-btn" data-v="marketing" onclick="tog(this)">📣 שיווק / פרסום</div>
+                <div class="option-btn" data-v="sms" onclick="tog(this)">📧 SMS / מיילים</div>
+                <div class="option-btn" data-v="accountant" onclick="tog(this)">🧮 רו"ח / עו"ד</div>
+                <div class="option-btn" data-v="partners" onclick="tog(this)">🤝 שותפים עסקיים</div>
+                <div class="option-btn" data-v="abroad" onclick="tog(this)">🌍 ספקים בחו"ל</div>
+            </div>
+        </div>
+    </div>
+    <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goStep(1)">← חזור</button>
+        <button class="btn btn-primary" onclick="goStep(3)">המשך →</button>
+    </div>
+</div>
+
+<!-- STEP 3: PROCESSING ACTIVITIES -->
+<div class="card step-card" id="step3" style="display:none">
+    <div class="card-title">מה העסק שלך עושה עם המידע?</div>
+    <div class="card-subtitle">שאלות פשוטות שעוזרות לנו לקבוע אם אתה צריך ממונה הגנת פרטיות או רק מדיניות — הכלי יחליט בשבילך</div>
+
+    <div class="form-group">
+        <label>סמן מה שמתאר את הפעילות שלך:</label>
+        <div class="checkbox-list" id="dpoChecks">
+            <div class="checkbox-item" onclick="togChk(this)" data-v="dataTrading">
+                <div class="checkbox-box"></div>
+                <div><div class="checkbox-text">אני אוסף מידע על אנשים ומוכר/מעביר אותו לגורמים אחרים (דיוור, רשימות, שיווק)</div><div class="checkbox-law">החוק קורא לזה: סחר במידע — סעיף 17ב1(א)(2)</div></div>
+            </div>
+            <div class="checkbox-item" onclick="togChk(this)" data-v="monitoring">
+                <div class="checkbox-box"></div>
+                <div><div class="checkbox-text">אני עוקב אחרי מה שאנשים עושים — מצלמות, אפליקציה, מיקום, שימוש באתר</div><div class="checkbox-law">החוק קורא לזה: ניטור שוטף ושיטתי — סעיף 17ב1(א)(3)</div></div>
+            </div>
+            <div class="checkbox-item" onclick="togChk(this)" data-v="sensCore">
+                <div class="checkbox-box"></div>
+                <div><div class="checkbox-text">העסק שלי מבוסס על מידע רפואי / פיננסי / ביומטרי — זה הליבה של מה שאני עושה</div><div class="checkbox-law">החוק קורא לזה: עיבוד מידע בעל רגישות מיוחדת — סעיף 17ב1(א)(4)</div></div>
+            </div>
+            <div class="checkbox-item" onclick="togChk(this)" data-v="profiling">
+                <div class="checkbox-box"></div>
+                <div><div class="checkbox-text">אני מנתח התנהגות של לקוחות — פרסום ממוקד, דירוג אשראי, חיתום ביטוחי</div><div class="checkbox-law">החוק קורא לזה: פרופיילינג — סעיף 17ב1(א)(3)</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group" style="margin-top:20px">
+        <label>לגבי כרטיסי אשראי ופרטי בנק של לקוחות:</label>
+        <div class="checkbox-list" id="ccChecks">
+            <div class="checkbox-item" onclick="togChk(this)" data-v="ccStore">
+                <div class="checkbox-box"></div>
+                <div><div class="checkbox-text">אני שומר מספרי כרטיס אשראי / פרטי חשבון בנק של לקוחות אצלי (באקסל, במערכת, בנייר)</div><div class="checkbox-law">לא מדובר בסליקה חיצונית — אלא שהפרטים נשמרים אצלך</div></div>
+            </div>
+            <div class="checkbox-item" onclick="togChk(this)" data-v="ccPassthrough">
+                <div class="checkbox-box"></div>
+                <div><div class="checkbox-text">אני לא שומר — הלקוח מקליד ישירות בטופס של חברת סליקה (טרנזילה, קארדקום וכו')</div><div class="checkbox-law">הפרטים לא נשמרים אצלך — רק אצל חברת הסליקה</div></div>
+            </div>
+            <div class="checkbox-item" onclick="togChk(this)" data-v="finCore">
+                <div class="checkbox-box"></div>
+                <div><div class="checkbox-text">העסק שלי מבוסס על כסף של לקוחות — גבייה, הלוואות, אשראי, ביטוח, השקעות</div><div class="checkbox-law">כשהמידע הפיננסי הוא חלק מרכזי מהשירות — יש חובות מוגברות</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group" style="margin-top:20px">
+        <label>האם אתה מבצע שיווק ישיר (SMS, מיילים, שיחות)?</label>
+        <div class="toggle-group">
+            <div class="toggle-btn" id="mktYes" onclick="setMkt(true)">כן</div>
+            <div class="toggle-btn" id="mktNo" onclick="setMkt(false)">לא</div>
+        </div>
+    </div>
+
+    <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goStep(2)">← חזור</button>
+        <button class="btn btn-primary" onclick="goStep(4)">המשך →</button>
+    </div>
+</div>
+
+<!-- STEP 4: CURRENT STATE -->
+<div class="card step-card" id="step4" style="display:none">
+    <div class="card-title">שלב אחרון — מה כבר מסודר?</div>
+    <div class="card-subtitle">סמן רק דברים שאתה <strong>בטוח</strong> שקיימים אצלך. מה שלא תסמן — נראה לך בדיוק מה צריך לעשות ואיך.</div>
+    <div class="checkbox-list">
+        <div class="checkbox-item" onclick="togChk(this)" data-v="notice">
+            <div class="checkbox-box"></div>
+            <div><div class="checkbox-text">הודעת פרטיות בנקודות איסוף (טפסים, אתר, שיחות)</div><div class="checkbox-law">סעיף 11 — חובת יידוע</div></div>
+        </div>
+        <div class="checkbox-item" onclick="togChk(this)" data-v="policy">
+            <div class="checkbox-box"></div>
+            <div><div class="checkbox-text">מדיניות פרטיות מפורסמת ומעודכנת לתיקון 13</div><div class="checkbox-law">תיקון 13 — מדיניות נגישה וברורה</div></div>
+        </div>
+        <div class="checkbox-item" onclick="togChk(this)" data-v="consent">
+            <div class="checkbox-box"></div>
+            <div><div class="checkbox-text">מנגנון הסכמה מפורשת (צ'קבוקס) למידע רגיש</div><div class="checkbox-law">סעיף 2(ב) + תיקון 13 — הסכמה מדעת, חופשית, ספציפית</div></div>
+        </div>
+        <div class="checkbox-item" onclick="togChk(this)" data-v="contracts">
+            <div class="checkbox-box"></div>
+            <div><div class="checkbox-text">הסכמי עיבוד מידע עם ספקים חיצוניים</div><div class="checkbox-law">תיקון 13 — חובת הסכם עם כל מעבד מידע</div></div>
+        </div>
+        <div class="checkbox-item" onclick="togChk(this)" data-v="deletion">
+            <div class="checkbox-box"></div>
+            <div><div class="checkbox-text">נוהל טיפול בבקשות עיון, תיקון ומחיקה (30 יום)</div><div class="checkbox-law">סעיפים 13-14 + תיקון 13 — זכות למחיקה</div></div>
+        </div>
+        <div class="checkbox-item" onclick="togChk(this)" data-v="security">
+            <div class="checkbox-box"></div>
+            <div><div class="checkbox-text">נוהל אבטחת מידע כתוב + מסמך הגדרות מאגר</div><div class="checkbox-law">תקנות אבטחת מידע, התשע"ז-2017</div></div>
+        </div>
+        <div class="checkbox-item" onclick="togChk(this)" data-v="optout">
+            <div class="checkbox-box"></div>
+            <div><div class="checkbox-text">מנגנון הסרה מדיוור שיווקי</div><div class="checkbox-law">סעיף 30א לחוק התקשורת</div></div>
+        </div>
+        <div class="checkbox-item" onclick="togChk(this)" data-v="documentation">
+            <div class="checkbox-box"></div>
+            <div><div class="checkbox-text">תיעוד פעילויות עיבוד, הסכמות, אירועי אבטחה</div><div class="checkbox-law">תיקון 13 — חובת אחריותיות (Accountability)</div></div>
+        </div>
+        <div class="checkbox-item" onclick="togChk(this)" data-v="training">
+            <div class="checkbox-box"></div>
+            <div><div class="checkbox-text">הדרכת עובדים בנושא פרטיות ואבטחת מידע</div><div class="checkbox-law">תקנה 7 לתקנות אבטחת מידע</div></div>
+        </div>
+        <div class="checkbox-item" onclick="togChk(this)" data-v="dpo">
+            <div class="checkbox-box"></div>
+            <div><div class="checkbox-text">ממונה הגנת פרטיות (DPO) מונה</div><div class="checkbox-law">סעיף 17ב1 — חובה מ-14.8.2025</div></div>
+        </div>
+    </div>
+    <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goStep(3)">← חזור</button>
+        <button class="btn btn-primary" onclick="analyze()">🛡️ בדוק את ההגנה שלי</button>
+    </div>
+</div>
+
+<!-- RESULTS -->
+<div class="card results-container" id="results">
+    <div class="results-header" id="resHeader">
+        <div class="traffic-light" id="tLight"></div>
+        <div class="risk-score" id="rScore"></div>
+        <div class="risk-label" id="rLabel"></div>
+        <div class="risk-sublabel" id="rSub"></div>
+        <div class="risk-meter"><div class="risk-needle" id="rNeedle"></div></div>
+    </div>
+
+    <div class="dpo-verdict" id="dpoVerdict"></div>
+    <div class="findings-section" id="findings"></div>
+
+    <div class="cta-section" id="ctaSection">
+        <div class="cta-badge">⚖️ עו"ד אלון אלישע</div>
+        <div class="cta-title">רוצה לסדר את זה?</div>
+        <div class="cta-desc">קיבלת את הדוח. אתה יודע מה חסר.<br>דבר עם עו"ד אלון אלישע — הוא יתאים לך את ההגנה לעסק שלך.</div>
+        <a class="btn-cta" id="ctaWA" href="#" target="_blank">💬 דבר עם עו"ד אלישע</a>
+        <div class="cta-guarantee">🔒 ללא שמירת מידע · הדוח נמחק בסגירת הדף</div>
+    </div>
+
+    <div class="btn-row" style="margin-top:24px">
+        <button class="btn btn-secondary" onclick="resetAll()" style="flex:1">🔄 בדיקה חדשה</button>
+    </div>
+</div>
+
+<div class="footer">
+    כל הזכויות שמורות &copy; 2026 משרד עורכי דין אלון אלישע<br>
+    <a href="https://elisha-law.com">elisha-law.com</a> · 054-9260698<br>
+    <span style="font-size:.9em;opacity:.7">הכלי מספק הערכה ראשונית בלבד ואינו מהווה ייעוץ משפטי · מבוסס על חוק הגנת הפרטיות, תשמ"א-1981 ותיקון 13 (תשפ"ה-2024)</span>
+</div>
+
+<script>
+let cur = 0, transferVal = null, mktVal = null;
+const SENSITIVE = ['cc','bank','income','credit','medical','genetic','disability','fingerprint','facerecog','voice','location','comms','opinions','sexual','ethnic','minors','criminal'];
+const SUPER_SENSITIVE = ['medical','genetic','fingerprint','facerecog','voice','disability'];
+
+function goStep(to) {
+    if (to > cur && !validate(cur)) return;
+    hide('step'+cur); show('step'+to);
+    updateProg(to); cur = to;
+    window.scrollTo({top:200,behavior:'smooth'});
+}
+
+function validate(s) {
+    if (s===0) {
+        if (q('#bizName').value.trim().length<2) { alert('נא להזין שם עסק'); return false; }
+        if (!q('#bizType').value) { alert('נא לבחור סוג עסק'); return false; }
+        return true;
+    }
+    if (s===1) {
+        const dt = sel('#gIdent,#gFin,#gHealth,#gBio,#gBehav,#gOther');
+        const sr = sel('#gSrc');
+        if (!dt.length) { alert('נא לסמן לפחות סוג מידע אחד'); return false; }
+        if (!sr.length) { alert('נא לסמן לפחות מקור איסוף אחד'); return false; }
+        return true;
+    }
+    if (s===2) {
+        if (transferVal===null) { alert('נא לבחור אם מעביר מידע לצד שלישי'); return false; }
+        return true;
+    }
+    return true;
+}
+
+function tog(el) { el.classList.toggle('selected'); }
+function togChk(el) {
+    el.classList.toggle('checked');
+    el.querySelector('.checkbox-box').textContent = el.classList.contains('checked') ? '✓' : '';
+}
+function setTransfer(v) {
+    transferVal = v;
+    q('#tYes').className = 'toggle-btn' + (v?' selected-yes':'');
+    q('#tNo').className = 'toggle-btn' + (!v?' selected-no':'');
+    q('#vendorSec').style.display = v?'block':'none';
+}
+function setMkt(v) {
+    mktVal = v;
+    q('#mktYes').className = 'toggle-btn' + (v?' selected-yes':'');
+    q('#mktNo').className = 'toggle-btn' + (!v?' selected-no':'');
+}
+
+function sel(s) { return [...document.querySelectorAll(s+' .option-btn.selected')].map(e=>e.dataset.v); }
+function chk(s) { return [...document.querySelectorAll(s+' .checkbox-item.checked, '+s+' .checked[data-v]')].map(e=>e.dataset.v); }
+function q(s) { return document.querySelector(s); }
+function hide(id) { document.getElementById(id).style.display='none'; }
+function show(id) { document.getElementById(id).style.display='block'; }
+
+function updateProg(step) {
+    const pcts = [0,25,50,75,100];
+    q('#progressFill').style.width = pcts[step]+'%';
+    for (let i=0;i<5;i++) {
+        const c = document.getElementById('sc'+i), l = document.getElementById('sl'+i);
+        c.className='step-circle'; l.className='step-label';
+        if (i<step) { c.classList.add('done'); c.textContent='✓'; l.classList.add('done'); }
+        else if (i===step) { c.classList.add('active'); c.textContent=i+1; l.classList.add('active'); }
+        else { c.textContent=i+1; }
+    }
+}
+
+function analyze() {
+    const bName = q('#bizName').value.trim();
+    const bType = q('#bizType').value;
+    const scale = q('#bizScale').value;
+    const dataTypes = sel('#gIdent,#gFin,#gHealth,#gBio,#gBehav,#gOther');
+    const sources = sel('#gSrc');
+    const vendors = transferVal ? sel('#gVendors') : [];
+    const dpoActs = chk('#dpoChecks');
+    const ccActs = chk('#ccChecks');
+    const existing = chk('#step4');
+    const hasSensitive = dataTypes.some(d => SENSITIVE.includes(d));
+    const hasSuperSensitive = dataTypes.some(d => SUPER_SENSITIVE.includes(d));
+    const sensitiveCount = dataTypes.filter(d => SENSITIVE.includes(d)).length;
+    const storesCC = ccActs.includes('ccStore');
+    const finIsCore = ccActs.includes('finCore');
+    const ccPassthrough = ccActs.includes('ccPassthrough');
+
+    let score = 0;
+    const findings = [];
+
+    // === DPO DETERMINATION ===
+    let needDPO = false, dpoReasons = [];
+
+    // (1) Public body
+    if (bType === 'public') {
+        needDPO = true;
+        dpoReasons.push('גוף ציבורי — סעיף 17ב1(א)(1)');
+    }
+
+    // (2) Data trading
+    if (dpoActs.includes('dataTrading')) {
+        needDPO = true;
+        dpoReasons.push('עיסוק בסחר/מסירת מידע — סעיף 17ב1(א)(2)');
+    }
+
+    // (3) Systematic monitoring
+    if (dpoActs.includes('monitoring') || dpoActs.includes('profiling')) {
+        needDPO = true;
+        dpoReasons.push('ניטור שוטף ושיטתי — סעיף 17ב1(א)(3)');
+    }
+
+    // (4) Sensitive data as core business
+    // Explicit: user said sensitive is core
+    if (dpoActs.includes('sensCore')) {
+        needDPO = true;
+        dpoReasons.push('עיבוד מידע רגיש מיוחד כעיסוק מרכזי — סעיף 17ב1(א)(4)');
+    }
+    // Auto-detect: health/finance business type + collecting sensitive data
+    if (['health','finance'].includes(bType) && hasSuperSensitive) {
+        needDPO = true;
+        if (!dpoReasons.some(r => r.includes('17ב1(א)(4)')))
+            dpoReasons.push('סוג העסק ('+({health:'בריאות',finance:'פיננסים'}[bType])+') + עיבוד מידע רגיש = עיסוק מרכזי — סעיף 17ב1(א)(4)');
+    }
+    // Auto-detect: financial data IS core (user explicitly said so)
+    if (finIsCore) {
+        needDPO = true;
+        if (!dpoReasons.some(r => r.includes('17ב1(א)(4)')))
+            dpoReasons.push('מידע פיננסי הוא חלק מרכזי מהשירות — סעיף 17ב1(א)(4)');
+    }
+    // Auto-detect: stores credit cards + large scale
+    if (storesCC && (scale === 'large' || scale === 'xlarge')) {
+        needDPO = true;
+        if (!dpoReasons.some(r => r.includes('17ב1(א)(4)')))
+            dpoReasons.push('אחסון פרטי אשראי בהיקף ניכר — סעיף 17ב1(א)(4)');
+    }
+
+    // Large scale data trading
+    if (scale === 'large' && dpoActs.includes('dataTrading') && !needDPO) {
+        needDPO = true;
+        dpoReasons.push('דיוור ישיר מעל 10,000 — סעיף 17ב1(א)(2)');
+    }
+    // Very large scale + sensitive
+    if (scale === 'xlarge' && hasSensitive && !needDPO) {
+        needDPO = true;
+        dpoReasons.push('מידע רגיש על 100,000+ נושאי מידע — סעיף 17ב1(א)(4)');
+    }
+
+    const dpoReason = dpoReasons.join(' | ');
+
+    // === SCORING ===
+
+    // Sensitive data
+    if (sensitiveCount > 0) score += Math.min(sensitiveCount * 8, 35);
+    if (hasSuperSensitive) score += 12;
+
+    // Scale
+    if (scale === 'large') score += 5;
+    if (scale === 'xlarge') score += 10;
+
+    // Transfers
+    if (transferVal) { score += 8; if (vendors.length > 2) score += 5; }
+    if (vendors.includes('abroad')) score += 8;
+
+    // DPO needed but not appointed
+    if (needDPO && !existing.includes('dpo')) {
+        score += 15;
+        findings.push({t:'critical', title:'חובת מינוי ממונה הגנת פרטיות (DPO) — לא מונה',
+            desc:'לפי תיקון 13, העסק שלך חייב במינוי ממונה הגנת פרטיות. החובה בתוקף מ-14.8.2025. אי-מינוי הוא הפרה עצמאית.',
+            law: dpoReason});
+    }
+
+    // No privacy notice (Section 11)
+    if (!existing.includes('notice')) {
+        score += 15;
+        findings.push({t:'critical', title:'אין הודעת פרטיות בנקודות איסוף',
+            desc:'בכל נקודה שבה אתה אוסף מידע (טופס, שיחה, אתר) — חובה לידע: מטרה, למי יימסר, האם חובה או רצוני, פרטי בעל המאגר, וזכויות נושא המידע.',
+            law:'סעיף 11 לחוק + הרחבה בתיקון 13'});
+    }
+
+    // No privacy policy
+    if (!existing.includes('policy')) {
+        score += 12;
+        findings.push({t:'critical', title:'אין מדיניות פרטיות מפורסמת',
+            desc:'חובה לפרסם מדיניות פרטיות נגישה, ברורה ומעודכנת — כולל זכויות עיון/תיקון/מחיקה, משך שמירה, העברות לחו"ל, ופרטי ממונה.',
+            law:'תיקון 13 לחוק הגנת הפרטיות'});
+    }
+
+    // Sensitive without consent
+    if (hasSensitive && !existing.includes('consent')) {
+        score += 15;
+        findings.push({t:'critical', title:'מידע רגיש נאסף ללא הסכמה מפורשת',
+            desc:'מידע פיננסי, רפואי, ביומטרי, מיקום, תקשורת אישית, דעות — דורש הסכמה מדעת, חופשית, ספציפית וניתנת לביטול. צ\'קבוקס — לא תנאי שימוש כלליים.',
+            law:'סעיף 2(ב) + תיקון 13 — דרישות הסכמה תקפה'});
+    }
+
+    // Transfers without contract
+    if (transferVal && !existing.includes('contracts')) {
+        score += 12;
+        findings.push({t:'critical', title:'העברת מידע לספקים ללא הסכם עיבוד',
+            desc:'כל ספק שמקבל מידע חייב לחתום על הסכם עיבוד — הגנת פרטיות, איסור שימוש למטרות אחרות, חובת מחיקה/השבה בסיום.',
+            law:'תיקון 13 — חובת הסכם עם מעבד מידע'});
+    }
+
+    // Abroad without protection
+    if (vendors.includes('abroad')) {
+        findings.push({t:'warning', title:'העברת מידע לחו"ל',
+            desc:'העברה מותרת רק למדינות עם רמת הגנה מקבילה, או באמצעות מנגנונים חוזיים. תיקון 13 מחמיר.',
+            law:'תיקון 13 — הגבלות העברה לחו"ל'});
+    }
+
+    // Credit card storage
+    if (storesCC) {
+        score += 15;
+        findings.push({t:'critical', title:'אחסון פרטי כרטיס אשראי — סיכון גבוה',
+            desc:'אתה מאחסן פרטי אשראי בשרת/מערכת שלך. זהו מידע בעל רגישות מיוחדת לפי תיקון 13. חלה חובת PCI DSS — רק מעבד סליקה מורשה רשאי לאחסן מספרי כרטיסים. נדרשת הצפנה מקיפה, בקרות גישה, מבדקי חדירה ואבטחה ברמה גבוהה.',
+            law:'תיקון 13 — מידע פיננסי כרגישות מיוחדת + תקן PCI DSS'});
+        if (!finIsCore && !needDPO) {
+            findings.push({t:'warning', title:'אחסון אשראי ללא חובת DPO — אבל בסיכון',
+                desc:'אם אחסון האשראי הוא לא ליבת העסק, אין חובת DPO סטטוטורית. אבל הסיכון גבוה — מומלץ מאוד למנות ממונה או לעבור לסליקה חיצונית שלא שומרת פרטים אצלך.',
+                law:'סעיף 17ב1(א)(4) — "חלק אינטגרלי ומרכזי מפעילותם"'});
+        }
+    }
+
+    // Financial is core but no DPO awareness
+    if (finIsCore && !dpoActs.includes('sensCore')) {
+        findings.push({t:'warning', title:'המידע הפיננסי מרכזי לעסק — ודא מינוי DPO',
+            desc:'ציינת שמידע פיננסי הוא חלק מרכזי מהשירות. לפי סעיף 17ב1(א)(4), כשעיבוד מידע רגיש הוא עיקר העיסוק או חלק מרכזי — חובה למנות ממונה.',
+            law:'סעיף 17ב1(א)(4) + גילוי דעת הרשות להגנת הפרטיות, יולי 2025'});
+    }
+
+    // No security procedures
+    if (!existing.includes('security')) {
+        score += 12;
+        findings.push({t:'critical', title:'אין נוהל אבטחת מידע ומסמך הגדרות מאגר',
+            desc:'חובה חוקית — נוהל כתוב, מסמך הגדרות, ניהול הרשאות, גיבויים, ודיווח על אירועי אבטחה. רמת האבטחה נקבעת לפי סוג המאגר.',
+            law:'תקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017'});
+    }
+
+    // No deletion process
+    if (!existing.includes('deletion')) {
+        score += 10;
+        findings.push({t:'warning', title:'אין נוהל לטיפול בבקשות עיון, תיקון ומחיקה',
+            desc:'לקוח יכול לדרוש לעיין, לתקן או למחוק את המידע שלו. יש 30 יום לטפל. אי-טיפול = הפרה + עיצום כספי.',
+            law:'סעיפים 13-14 + תיקון 13 — זכות למחיקה'});
+    }
+
+    // No accountability/documentation
+    if (!existing.includes('documentation')) {
+        score += 8;
+        findings.push({t:'warning', title:'אין תיעוד פעילויות עיבוד (Accountability)',
+            desc:'תיקון 13 מחייב תיעוד: החלטות, הסכמות, בקשות, אירועי אבטחה, הדרכות. היעדר תיעוד = הנחה לרעת הארגון בביקורת.',
+            law:'תיקון 13 — עקרון האחריותיות'});
+    }
+
+    // No opt-out
+    if (mktVal && !existing.includes('optout')) {
+        score += 6;
+        findings.push({t:'warning', title:'שיווק ישיר ללא מנגנון הסרה',
+            desc:'כל הודעת שיווק חייבת לכלול אפשרות הסרה פעילה. נדרשת גם הסכמה נפרדת ומפורשת לדיוור.',
+            law:'סעיף 30א לחוק התקשורת ("חוק הספאם")'});
+    }
+
+    // No training
+    if (!existing.includes('training')) {
+        score += 4;
+        findings.push({t:'warning', title:'לא בוצעה הדרכת עובדים',
+            desc:'כל עובד שנגיש למידע אישי חייב לעבור הדרכה. חובה תקופתית.',
+            law:'תקנה 7 לתקנות אבטחת מידע'});
+    }
+
+    // Database registration
+    if ((scale === 'xlarge' && hasSensitive) || bType === 'public' || dpoActs.includes('dataTrading')) {
+        findings.push({t:'warning', title:'ייתכן שנדרש רישום מאגר במרשם',
+            desc:'מאגר ציבורי, מאגר למסירת מידע, או מאגר עם מידע רגיש על 100K+ — חייב רישום.',
+            law:'תיקון 13 — כללי רישום מעודכנים'});
+    }
+
+    // OK findings
+    if (existing.includes('notice')) findings.push({t:'ok', title:'הודעת פרטיות קיימת', desc:'ודא שהיא מעודכנת לתיקון 13 וכוללת זכויות נושא מידע.', law:'סעיף 11'});
+    if (existing.includes('policy')) findings.push({t:'ok', title:'מדיניות פרטיות מפורסמת', desc:'ודא שמעודכנת — משך שמירה, העברות חו"ל, פרטי ממונה.', law:'תיקון 13'});
+    if (existing.includes('consent') && hasSensitive) findings.push({t:'ok', title:'הסכמה מפורשת למידע רגיש', desc:'ודא שההסכמה מדעת, חופשית, ספציפית וניתנת לביטול.', law:'סעיף 2(ב)'});
+    if (existing.includes('security')) findings.push({t:'ok', title:'נוהל אבטחת מידע קיים', desc:'ודא התאמה לרמת האבטחה הנדרשת (בסיסית/בינונית/גבוהה).', law:'תקנות אבטחת מידע'});
+    if (existing.includes('dpo')) findings.push({t:'ok', title:'ממונה הגנת פרטיות מונה', desc:'ודא: אדם טבעי, תושב ישראל, 40+ שעות הכשרה, ללא ניגוד עניינים.', law:'סעיף 17ב1'});
+    if (existing.includes('documentation')) findings.push({t:'ok', title:'תיעוד אחריותיות קיים', desc:'המשך לתעד — זו ההגנה הטובה ביותר בביקורת.', law:'תיקון 13'});
+
+    score = Math.min(score, 100);
+    render(score, findings, needDPO, dpoReason, bName);
+}
+
+function render(score, findings, needDPO, dpoReason, bName) {
+    document.querySelectorAll('.step-card').forEach(e => e.style.display='none');
+    q('#progressContainer').style.display='none';
+    show('results');
+
+    let level, label, sub, lc, le, hc;
+    if (score<=15) { level='low';label='אתה מוגן ✓';sub='רמת ההגנה שלך טובה — המשך לשמור ולעדכן';lc='green';le='🛡️';hc='risk-low'; }
+    else if (score<=40) { level='medium';label='חשיפה בינונית';sub='יש פערים שדורשים טיפול — אבל המצב ניתן לתיקון';lc='yellow';le='⚠️';hc='risk-medium'; }
+    else if (score<=65) { level='high';label='אתה חשוף';sub='העסק חשוף לעיצומים כספיים — נדרש טיפול';lc='red';le='🚨';hc='risk-high'; }
+    else { level='critical';label='חשיפה קריטית';sub='סיכון גבוה מאוד — טיפול דחוף נדרש';lc='red';le='🚨';hc='risk-critical'; }
+
+    q('#resHeader').className='results-header '+hc;
+    const tl = q('#tLight'); tl.className='traffic-light '+lc; tl.textContent=le;
+    const rs = q('#rScore'); rs.textContent=score+'/100'; rs.style.color=lc==='green'?'#16a34a':lc==='yellow'?'#d97706':'#dc2626';
+    q('#rLabel').textContent=label;
+    q('#rSub').textContent=sub;
+    q('#rNeedle').style.right=(100-score)+'%';
+
+    // DPO verdict
+    const dv = q('#dpoVerdict');
+    if (needDPO) {
+        dv.className='dpo-verdict required';
+        dv.innerHTML='<h3>🔴 חובת מינוי ממונה הגנת פרטיות (DPO)</h3><p>לפי תיקון 13 לחוק, העסק שלך חייב במינוי ממונה. <strong>'+dpoReason+'</strong>.<br>החובה בתוקף מ-14 באוגוסט 2025. אי-מינוי = עיצום כספי עד 10% מהון הארגון.</p>';
+    } else if (findings.some(f=>f.t==='critical')) {
+        dv.className='dpo-verdict recommended';
+        dv.innerHTML='<h3>🟡 מינוי DPO לא חובה — אבל מומלץ</h3><p>לפי הפעילות שתיארת, אין חובה סטטוטורית למנות ממונה. עם זאת, בהתחשב בפערים שנמצאו — מומלץ לשקול.</p>';
+    } else {
+        dv.className='dpo-verdict not-required';
+        dv.innerHTML='<h3>🟢 לא נדרש מינוי DPO</h3><p>לפי הפעילות שתיארת, אין חובה למנות ממונה. עדיין חלות עליך כל החובות הכלליות של החוק.</p>';
+    }
+
+    // Findings
+    const crits = findings.filter(f=>f.t==='critical');
+    const warns = findings.filter(f=>f.t==='warning');
+    const oks = findings.filter(f=>f.t==='ok');
+    let html = '';
+    if (crits.length) {
+        html += '<div class="finding-group"><div class="finding-group-title critical">🔴 ממצאים קריטיים ('+crits.length+')</div>';
+        crits.forEach(f => html += fcard(f));
+        html += '</div>';
+    }
+    if (warns.length) {
+        html += '<div class="finding-group"><div class="finding-group-title warning">🟡 אזהרות ('+warns.length+')</div>';
+        warns.forEach(f => html += fcard(f));
+        html += '</div>';
+    }
+    if (oks.length) {
+        html += '<div class="finding-group"><div class="finding-group-title ok">🟢 תקין ('+oks.length+')</div>';
+        oks.forEach(f => html += fcard(f));
+        html += '</div>';
+    }
+    q('#findings').innerHTML = html;
+
+    // CTA
+    if (score <= 15) {
+        q('#ctaSection').style.display = 'none';
+    } else {
+        q('#ctaSection').style.display = 'block';
+        const msg = encodeURIComponent(
+            'שלום עו"ד אלישע,\n' +
+            'הרצתי בדיקת הגנת פרטיות לעסק "' + bName + '".\n' +
+            'ציון חשיפה: ' + score + '/100\n' +
+            'נמצאו: ' + crits.length + ' קריטיים, ' + warns.length + ' אזהרות.\n' +
+            (needDPO ? 'נדרש מינוי DPO.\n' : '') +
+            'אשמח לטיפול והשלמת הגנה.');
+        q('#ctaWA').href = 'https://wa.me/972549260698?text=' + msg;
+    }
+
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function fcard(f) {
+    return '<div class="finding-card '+f.t+'"><div class="finding-title">'+f.title+'</div><div class="finding-desc">'+f.desc+'</div><div class="finding-law">📖 '+f.law+'</div></div>';
+}
+
+function resetAll() {
+    hide('results'); show('progressContainer'); show('step0');
+    cur=0; transferVal=null; mktVal=null;
+    updateProg(0);
+    document.querySelectorAll('.option-btn.selected').forEach(e=>e.classList.remove('selected'));
+    document.querySelectorAll('.checkbox-item.checked').forEach(e=>{e.classList.remove('checked');e.querySelector('.checkbox-box').textContent='';});
+    q('#tYes').className='toggle-btn'; q('#tNo').className='toggle-btn';
+    q('#mktYes').className='toggle-btn'; q('#mktNo').className='toggle-btn';
+    q('#vendorSec').style.display='none';
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
