@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Heebo',sans-serif;background:#0d1b2e}
+
+    .card{width:1200px;height:628px;margin:40px auto;background:linear-gradient(170deg,#0d1b2e 0%,#1a3050 100%);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative;display:flex;align-items:center;justify-content:center;padding:60px 80px}
+    .card::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(201,168,76,.08),transparent 70%);top:-150px;right:-100px}
+    .card::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,.05),transparent 70%);bottom:-100px;left:-80px}
+
+    .content{position:relative;z-index:1;text-align:center;width:100%}
+
+    .tag{display:inline-block;font-size:14px;color:#c9a84c;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);padding:6px 20px;border-radius:30px;margin-bottom:24px;letter-spacing:1px}
+
+    h1{font-size:42px;font-weight:800;color:#fff;line-height:1.35;margin-bottom:16px;max-width:900px;margin-left:auto;margin-right:auto}
+    h1 em{font-style:normal;color:#c9a84c}
+
+    .sub{font-size:20px;color:rgba(255,255,255,.5);margin-bottom:36px;line-height:1.6}
+
+    .features{display:flex;justify-content:center;gap:24px;margin-bottom:36px}
+    .feat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 20px;text-align:center;flex:1;max-width:200px}
+    .feat .icon{font-size:24px;margin-bottom:6px}
+    .feat .label{font-size:14px;color:rgba(255,255,255,.7);font-weight:600}
+
+    .cta{display:inline-block;padding:14px 40px;background:#c9a84c;color:#0d1b2e;border-radius:10px;font-weight:700;font-size:18px;text-decoration:none}
+
+    .footer-bar{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.2);padding:14px 40px;display:flex;justify-content:space-between;align-items:center}
+    .footer-bar .name{color:#c9a84c;font-weight:700;font-size:16px}
+    .footer-bar .url{color:rgba(255,255,255,.35);font-size:14px}
+
+    .instructions{max-width:1200px;margin:30px auto;padding:20px;background:#1a2744;border-radius:10px;color:#8899aa;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="instructions">
+    צלם מסך של הכרטיס למטה — <code>Win + Shift + S</code> — וגרור על האזור הכהה בלבד
+</div>
+
+<div class="card">
+    <div class="content">
+        <div class="tag">תיקון 13 לחוק הגנת הפרטיות · בתוקף מ-14.8.2025</div>
+        <h1>בדקו תוך דקה אם <em>העסק שלכם עומד בדרישות החוק</em></h1>
+        <div class="sub">סריקה אוטומטית של האתר + אבחון מקצועי + המלצות מותאמות</div>
+        <div class="features">
+            <div class="feat"><div class="icon">🔍</div><div class="label">סריקת אתר</div></div>
+            <div class="feat"><div class="icon">📋</div><div class="label">אבחון מקצועי</div></div>
+            <div class="feat"><div class="icon">⚖️</div><div class="label">בדיקת DPO</div></div>
+            <div class="feat"><div class="icon">📄</div><div class="label">המלצות מותאמות</div></div>
+        </div>
+        <div class="cta">בדקו עכשיו — ללא עלות</div>
+    </div>
+    <div class="footer-bar">
+        <div class="name">עו"ד אלון אלישע</div>
+        <div class="url">elisha-law.com/landing-privacy.html</div>
+    </div>
+</div>
+
+</body>
+</html>

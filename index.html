@@ -88,47 +88,161 @@
         /* === OVERLAY === */
         .ov{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(13,27,46,.96);z-index:1000;overflow-y:auto;-webkit-overflow-scrolling:touch}
         .ov.open{display:block}
-        .ow{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+        .ow{max-width:560px;margin:0 auto;padding:20px 16px 40px}
         .oc{position:sticky;top:0;text-align:left;padding:10px 0;z-index:10}
-        .oc button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 16px;border-radius:8px;font-family:'Heebo';font-size:.82em;cursor:pointer;transition:all .25s ease}
-        .oc button:hover{background:rgba(255,255,255,.18)}
-        .qp{height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-bottom:16px;overflow:hidden}
+        .oc button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);padding:8px 16px;border-radius:10px;font-family:'Heebo';font-size:.82em;cursor:pointer;transition:all .25s ease}
+        .oc button:hover{background:rgba(255,255,255,.15);color:#fff}
+
+        /* === STEPPER PROGRESS === */
+        .stepper{display:flex;align-items:center;justify-content:center;margin-bottom:20px;padding:0 10px;position:relative}
+        .stepper-step{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2;flex-shrink:0}
+        .stepper-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1em;font-weight:700;transition:all .35s ease;border:2.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:rgba(255,255,255,.4)}
+        .stepper-step.completed .stepper-circle{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+        .stepper-step.current .stepper-circle{background:var(--navy);border-color:var(--gold);color:#fff;box-shadow:0 0 0 4px rgba(201,168,76,.25)}
+        .stepper-step.future .stepper-circle{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.3)}
+        .stepper-label{font-size:.62em;color:rgba(255,255,255,.4);margin-top:6px;font-family:'Heebo',sans-serif;white-space:nowrap}
+        .stepper-step.completed .stepper-label{color:var(--gold-light)}
+        .stepper-step.current .stepper-label{color:#fff;font-weight:600}
+        .stepper-line{flex:1;height:3px;background:rgba(255,255,255,.1);margin:0 -2px;position:relative;z-index:1;border-radius:2px;margin-top:-16px}
+        .stepper-line-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease;width:0}
+
+        /* Hidden original progress bar - kept for JS compatibility */
+        .qp{height:0;overflow:hidden;margin:0;padding:0;position:absolute;opacity:0}
         .qpf{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .4s ease}
-        .qc{background:#fff;border-radius:16px;padding:32px 28px;color:var(--tx);display:none;box-shadow:0 8px 40px rgba(0,0,0,.2);animation:qFadeIn .3s ease}
+
+        /* === QUIZ CARDS - PREMIUM === */
+        .qc{background:#fff;border-radius:20px;padding:36px 30px;color:var(--tx);display:none;box-shadow:0 12px 48px rgba(0,0,0,.15);animation:qFadeIn .3s ease}
         .qc.a{display:block}
-        @keyframes qFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-        .qt{font-size:1.08em;font-weight:700;color:var(--navy);margin-bottom:5px;font-family:'Heebo',sans-serif}
-        .qs{font-size:.82em;color:var(--mt);margin-bottom:20px;line-height:1.55;font-family:'Heebo',sans-serif}
+        @keyframes qFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+        .qt{font-size:1.12em;font-weight:700;color:var(--navy);margin-bottom:5px;font-family:'Heebo',sans-serif}
+        .qs{font-size:.82em;color:var(--mt);margin-bottom:22px;line-height:1.55;font-family:'Heebo',sans-serif}
+
+        /* === FORM GROUPS === */
         .fg{margin-bottom:16px}.fg label{display:block;font-weight:600;font-size:.86em;margin-bottom:6px;color:#333;font-family:'Heebo',sans-serif}
-        .fg input,.fg select{width:100%;padding:12px 16px;border:1px solid var(--bd);border-radius:10px;font-family:'Heebo';font-size:.89em;background:#fff;transition:border-color .25s ease}
-        .fg input:focus,.fg select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(13,27,46,.08)}
-        .ch{display:flex;flex-wrap:wrap;gap:8px}.ci{padding:9px 14px;border:1px solid var(--bd);border-radius:10px;background:#fff;cursor:pointer;font-size:.82em;font-weight:500;transition:all .25s ease;user-select:none;font-family:'Heebo',sans-serif}
-        .ci:hover{border-color:var(--gold);transform:translateY(-1px)}.ci.on{border-color:var(--navy);background:#eef2f8;font-weight:600;color:var(--navy)}
-        .ci .w{background:#fef2f2;color:var(--red);font-size:.68em;padding:1px 4px;border-radius:4px;font-weight:700;margin-left:2px}
-        .tg{display:flex;gap:8px}.tb{flex:1;padding:13px;border:1px solid var(--bd);border-radius:10px;background:#fff;cursor:pointer;font-family:'Heebo';font-size:.88em;font-weight:600;text-align:center;transition:all .25s ease}
-        .tb:hover{border-color:var(--gold)}
-        .tb.y{border-color:var(--navy);background:#eef2f8;color:var(--navy)}.tb.n{border-color:var(--grn);background:#f0fdf4;color:var(--grn)}
-        .qb{display:flex;gap:8px;margin-top:22px}.b{padding:13px 22px;border:none;border-radius:10px;font-family:'Heebo';font-size:.9em;font-weight:700;cursor:pointer;transition:all .25s ease}
+        .fg input,.fg select{width:100%;padding:12px 16px;border:1.5px solid var(--bd);border-radius:12px;font-family:'Heebo';font-size:.89em;background:#fff;transition:all .25s ease}
+        .fg input:focus,.fg select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.12)}
+
+        /* === CATEGORY HEADERS === */
+        .cat-header{font-size:.72em;font-weight:700;color:#888;text-transform:uppercase;padding:4px 0;margin-top:14px;margin-bottom:6px;display:flex;align-items:center;gap:4px;letter-spacing:.02em;font-family:'Heebo',sans-serif}
+        .cat-header:first-child{margin-top:0}
+
+        /* === DATA CHIPS (Q2 identifiers + sensitive) === */
+        .ch{display:flex;flex-wrap:wrap;gap:8px}
+        .ci{padding:10px 14px;border:2px solid #e5e7eb;border-radius:12px;background:#fff;cursor:pointer;font-size:.82em;font-weight:500;transition:all .25s ease;user-select:none;font-family:'Heebo',sans-serif;display:flex;align-items:center;gap:8px}
+        .ci:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+        .ci.on{border-color:var(--gold);background:rgba(201,168,76,.08);font-weight:600;color:var(--navy)}
+        .ci .chip-check{width:16px;height:16px;border-radius:4px;border:2px solid #d1d5db;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.6em;transition:all .2s ease;color:transparent}
+        .ci.on .chip-check{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+        .ci .w{background:#fee2e2;color:#dc2626;font-size:9px;padding:2px 6px;border-radius:50px;font-weight:700;margin-right:auto;flex-shrink:0;line-height:1.4}
+
+        /* === SOURCE PILLS (Q2 sources) === */
+        .source-pills{display:flex;flex-wrap:wrap;gap:8px}
+        .source-pills .ci{border-radius:50px;padding:9px 18px;border:2px solid #e5e7eb}
+        .source-pills .ci:hover{border-color:var(--gold)}
+        .source-pills .ci.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+        .source-pills .ci.on .chip-check{display:none}
+
+        /* === TOGGLE BUTTONS (Q3 credit card) === */
+        .tg{display:flex;gap:8px}
+        .tb{flex:1;padding:14px;border:2px solid #e5e7eb;border-radius:12px;background:#fff;cursor:pointer;font-family:'Heebo';font-size:.88em;font-weight:600;text-align:center;transition:all .25s ease}
+        .tb:hover{border-color:var(--gold);transform:translateY(-1px)}
+        .tb.y{border-color:var(--gold);background:rgba(201,168,76,.06);color:var(--navy);font-weight:700}
+        .tb.n{border-color:var(--grn);background:rgba(39,174,96,.06);color:#15803d;font-weight:700}
+
+        /* === CHECKLIST ITEMS (Q4) === */
+        .checklist-wrap{display:flex;flex-direction:column;gap:6px}
+        .checklist-wrap .ci{width:100%;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;border:2px solid #e5e7eb;text-align:right}
+        .checklist-wrap .ci:hover{border-color:var(--gold);background:rgba(201,168,76,.03)}
+        .checklist-wrap .ci.on{border-color:var(--grn);background:rgba(39,174,96,.05)}
+        .checklist-wrap .ci .chip-check{width:20px;height:20px;border-radius:5px;border:2px solid #d1d5db}
+        .checklist-wrap .ci.on .chip-check{background:#22c55e;border-color:#22c55e;color:#fff}
+
+        /* Info box */
+        .info-box{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:12px;padding:12px 16px;margin-top:16px;font-size:.8em;color:#92700c;line-height:1.6;display:flex;align-items:flex-start;gap:8px}
+
+        /* === NAVIGATION BUTTONS === */
+        .qb{display:flex;gap:10px;margin-top:24px;align-items:center}
+        .b{padding:13px 22px;border:none;border-radius:12px;font-family:'Heebo';font-size:.9em;font-weight:700;cursor:pointer;transition:all .25s ease}
         .b:hover{transform:translateY(-1px)}
-        .bn{background:var(--navy);color:#fff;flex:1;box-shadow:0 2px 8px rgba(13,27,46,.15)}.bb{background:var(--bg);color:var(--mt);border:1px solid var(--bd)}
+        .bn{background:var(--gold);color:var(--navy);flex:1;box-shadow:0 4px 16px rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px}
+        .bn:hover{background:var(--gold-light);box-shadow:0 6px 20px rgba(201,168,76,.35)}
+        .bn::before{content:'\2039';font-size:1.3em;line-height:1}
+        .bb{background:transparent;color:#9ca3af;border:none;display:flex;align-items:center;gap:4px;font-weight:500;padding:13px 14px}
+        .bb::after{content:'\203A';font-size:1.3em;line-height:1}
+        .bb:hover{color:var(--navy)}
+        .dot-indicators{display:flex;gap:6px;align-items:center;margin:0 auto}
+        .dot-indicators .dot{width:8px;height:8px;border-radius:50%;background:#e5e7eb;transition:all .3s ease}
+        .dot-indicators .dot.dot-completed{background:var(--gold)}
+        .dot-indicators .dot.dot-current{background:var(--navy);transform:scale(1.2)}
+
+        /* === CONSENT CHECKBOXES (Q1 in results pkg) === */
+        .consent-wrap{background:var(--off-white);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:10px 0 6px}
+        .consent-wrap label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin-bottom:8px}
+        .consent-wrap label:last-child{margin-bottom:0}
+        .consent-wrap input[type="checkbox"]{width:18px;height:18px;margin-top:1px;flex-shrink:0;accent-color:var(--gold)}
+        .consent-wrap .consent-text{font-size:.76em;color:rgba(255,255,255,.45);line-height:1.5;flex:1}
+        .consent-wrap .consent-text-secondary{font-size:.68em;color:rgba(255,255,255,.3);line-height:1.5;flex:1}
+        .consent-wrap a{color:var(--gl)!important}
 
         /* === RESULTS === */
-        .rc{background:#fff;border-radius:16px;padding:32px 28px;color:var(--tx);display:none;box-shadow:0 8px 40px rgba(0,0,0,.2);animation:qFadeIn .3s ease}.rc.a{display:block}
-        .rt{text-align:center;padding:28px 18px;border-radius:14px;margin-bottom:16px}
-        .rt.bad{background:#fef2f2;border:1px solid #f5c6c6}.rt.mid{background:#fef9ec;border:1px solid #f5e0a0}.rt.good{background:#edf9f0;border:1px solid #b5e6c0}
-        .rs{font-family:'Heebo',sans-serif;font-size:2.6em;font-weight:700}.rl{font-size:1.08em;font-weight:700;margin-top:5px;font-family:'Heebo',sans-serif}.rsu{font-size:.82em;color:var(--mt);margin-top:4px;font-family:'Heebo',sans-serif}
-        .db{padding:14px;border-radius:10px;text-align:center;margin-bottom:14px;font-size:.86em;font-family:'Heebo',sans-serif}
-        .db.req{background:#fef2f2;border:1px solid #f5c6c6}.db.none{background:#edf9f0;border:1px solid #b5e6c0}
+        .rc{background:#fff;border-radius:20px;padding:0;color:var(--tx);display:none;box-shadow:0 12px 48px rgba(0,0,0,.15);animation:qFadeIn .3s ease;overflow:hidden}.rc.a{display:block}
+
+        /* Results summary card */
+        .rt{text-align:center;padding:32px 24px 28px;margin-bottom:0;position:relative;overflow:hidden;background:var(--navy)!important;border:none!important;border-radius:0!important}
+        .rt::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%, rgba(201,168,76,.12), transparent 70%);pointer-events:none}
+        .rt>*{position:relative;z-index:1}
+        .rt.bad,.rt.mid,.rt.good{background:var(--navy)!important;border:none!important}
+        .rs{font-family:'Heebo',sans-serif;font-size:2.6em;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.2)}
+        .rl{font-size:1.08em;font-weight:700;margin-top:5px;font-family:'Heebo',sans-serif;color:#fff!important}
+        .rsu{font-size:.82em;color:rgba(255,255,255,.55)!important;margin-top:4px;font-family:'Heebo',sans-serif}
+
+        /* Risk meter */
+        .risk-meter{margin-top:16px;width:100%;height:12px;background:rgba(255,255,255,.1);border-radius:50px;overflow:hidden}
+        .risk-meter-fill{height:100%;border-radius:50px;transition:width 1s ease-out}
+        .risk-meter-fill.risk-low{background:linear-gradient(90deg,#22c55e,#4ade80)}
+        .risk-meter-fill.risk-mid{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+        .risk-meter-fill.risk-high{background:linear-gradient(90deg,#ef4444,#f87171)}
+
+        /* Quick count badges */
+        .quick-badges{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+        .quick-badge{padding:5px 14px;border-radius:50px;font-size:.74em;font-weight:700;font-family:'Heebo',sans-serif}
+        .quick-badge.qb-crit{background:rgba(239,68,68,.15);color:#fca5a5}
+        .quick-badge.qb-warn{background:rgba(245,158,11,.15);color:#fcd34d}
+        .quick-badge.qb-info{background:rgba(59,130,246,.15);color:#93c5fd}
+
+        /* Results body */
+        .results-body{padding:24px 28px 32px}
+
+        /* DPO box */
+        .db{padding:16px;border-radius:12px;text-align:center;margin-bottom:16px;font-size:.86em;font-family:'Heebo',sans-serif}
+        .db.req{background:#fef2f2;border:1px solid #fecaca}.db.none{background:#f0fdf4;border:1px solid #bbf7d0}
         .db b{display:block;margin-bottom:3px}.db p{font-size:.82em;color:var(--mt);line-height:1.55}
-        .fd{padding:12px 14px;border-right:4px solid;background:#fafafa;border-radius:0 10px 10px 0;margin-bottom:6px;font-size:.84em;transition:all .25s ease;font-family:'Heebo',sans-serif}
+
+        /* Finding cards */
+        .fd{padding:16px 18px;border-radius:14px;margin-bottom:8px;font-size:.84em;transition:all .25s ease;font-family:'Heebo',sans-serif;position:relative;border:1px solid transparent;border-right:4px solid}
         .fd:hover{transform:translateX(2px)}
-        .fd.c{border-color:var(--red);background:#fef2f2}.fd.w{border-color:var(--amb);background:#fef9ec}.fd.ok{border-color:var(--grn);background:#edf9f0}
-        .fd b{display:block;margin-bottom:2px}.fd p{font-size:.82em;color:var(--mt);line-height:1.45}.fd .lw{font-size:.74em;color:var(--navy);font-weight:600;margin-top:3px}
-        .fg2{margin-bottom:12px}.fg2t{font-weight:700;font-size:.84em;padding:6px 10px;border-radius:8px;margin-bottom:6px;font-family:'Heebo',sans-serif}
-        .fg2t.c{background:#fef2f2;color:var(--red)}.fg2t.w{background:#fef9ec;color:var(--amb)}.fg2t.ok{background:#edf9f0;color:var(--grn)}
+        .fd.c{border-right-color:var(--red);background:#fef2f2;border-color:#fecaca;border-right-color:var(--red)}
+        .fd.w{border-right-color:var(--amb);background:#fffbeb;border-color:#fde68a;border-right-color:var(--amb)}
+        .fd.ok{border-right-color:var(--grn);background:#f0fdf4;border-color:#bbf7d0;border-right-color:var(--grn)}
+        .fd .fd-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85em;flex-shrink:0;margin-bottom:8px}
+        .fd.c .fd-icon{background:#fee2e2;color:var(--red)}
+        .fd.w .fd-icon{background:#fef3c7;color:var(--amb)}
+        .fd.ok .fd-icon{background:#dcfce7;color:var(--grn)}
+        .fd b{display:block;margin-bottom:3px;font-size:.92em}
+        .fd p{font-size:.82em;color:var(--mt);line-height:1.5}
+        .fd .lw{font-size:.72em;color:rgba(0,0,0,.35);font-style:italic;margin-top:4px;display:flex;align-items:center;gap:4px}
+        .fd .lw::before{content:'\1F4DA'}
+        .fd .fd-action{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:.82em;color:var(--tx);line-height:1.5}
+        .fd .fd-action::before{content:'\1F4A1 \00A0 \05E4\05E2\05D5\05DC\05D4\0020\05E0\05D3\05E8\05E9\05EA\003A\0020';font-weight:700}
+
+        /* Finding groups */
+        .fg2{margin-bottom:14px}.fg2t{font-weight:700;font-size:.84em;padding:8px 12px;border-radius:10px;margin-bottom:8px;font-family:'Heebo',sans-serif}
+        .fg2t.c{background:#fef2f2;color:var(--red)}.fg2t.w{background:#fffbeb;color:var(--amb)}.fg2t.ok{background:#f0fdf4;color:var(--grn)}
 
         /* === PACKAGE === */
-        .pkg{border-radius:16px;padding:28px 24px;text-align:center;color:#fff;margin-top:18px;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+        .pkg{border-radius:18px;padding:28px 24px;text-align:center;color:#fff;margin-top:18px;box-shadow:0 8px 32px rgba(0,0,0,.2);position:relative;overflow:hidden}
+        .pkg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top right, rgba(201,168,76,.08), transparent 60%);pointer-events:none}
+        .pkg>*{position:relative;z-index:1}
         .pkg.basic{background:var(--navy)}.pkg.pro{background:linear-gradient(135deg,var(--navy),var(--navy2))}.pkg.full{background:linear-gradient(135deg,var(--navy2),var(--navy))}
         .pkg h3{font-size:1.08em;color:var(--gold);margin-bottom:3px;font-family:'Heebo',sans-serif}
         .pkg .ps{font-size:.78em;color:rgba(255,255,255,.4);margin-bottom:12px;font-family:'Heebo',sans-serif}
@@ -136,11 +250,11 @@
         .pkg .pn{font-size:.72em;color:rgba(255,255,255,.4);margin-bottom:14px;font-family:'Heebo',sans-serif}
         .pkg .pi{text-align:right;margin-bottom:16px;font-size:.84em;color:rgba(255,255,255,.7);font-family:'Heebo',sans-serif}
         .pkg .pi div{padding:4px 0;display:flex;align-items:center;gap:6px}.pkg .pi .v{color:var(--grn);font-weight:700}
-        .pkg input,.pkg select{width:100%;padding:11px 14px;border:1px solid rgba(201,168,76,.2);border-radius:10px;background:rgba(255,255,255,.04);color:#fff;font-family:'Heebo';font-size:.86em;text-align:center;margin-bottom:6px;transition:border-color .25s ease}
+        .pkg input,.pkg select{width:100%;padding:12px 14px;border:1px solid rgba(201,168,76,.2);border-radius:12px;background:rgba(255,255,255,.04);color:#fff;font-family:'Heebo';font-size:.86em;text-align:center;margin-bottom:6px;transition:all .25s ease}
         .pkg input::placeholder{color:rgba(255,255,255,.28)}.pkg select{-webkit-appearance:none;color:rgba(255,255,255,.4)}.pkg select option{color:#333}
-        .pkg input:focus,.pkg select:focus{outline:none;border-color:var(--gold)}
-        .bbuy{display:block;width:100%;padding:15px;background:var(--gold);color:var(--nd);border:none;border-radius:10px;font-family:'Heebo';font-size:.97em;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;margin-top:8px;transition:all .25s ease;box-shadow:0 2px 8px rgba(201,168,76,.2)}
-        .bbuy:hover{background:var(--gl);transform:translateY(-1px)}
+        .pkg input:focus,.pkg select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15)}
+        .bbuy{display:block;width:100%;padding:15px;background:var(--gold);color:var(--nd);border:none;border-radius:12px;font-family:'Heebo';font-size:.97em;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;margin-top:8px;transition:all .25s ease;box-shadow:0 4px 16px rgba(201,168,76,.25)}
+        .bbuy:hover{background:var(--gl);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.35)}
         .pkg .alt{font-size:.74em;color:rgba(255,255,255,.35);margin-top:12px;font-family:'Heebo',sans-serif}.pkg .alt a{color:var(--gl);transition:color .25s}
         .pkg .g{font-size:.7em;color:rgba(255,255,255,.25);margin-top:12px;line-height:1.55;font-family:'Heebo',sans-serif}
 
@@ -169,10 +283,11 @@
             .stp .st:not(:last-child)::before{content:'';position:absolute;bottom:-10px;right:50%;width:0;height:10px;border-right:2px dashed var(--gold);opacity:.3}
             .wp{grid-template-columns:1fr}
             .wc{flex-direction:column;align-items:center;text-align:center;border-right:none;border-top:3px solid var(--gold)}
-            .qc{padding:24px 18px;border-radius:14px}
-            .rc{padding:24px 18px;border-radius:14px}
+            .qc{padding:24px 18px;border-radius:16px}
+            .rc{border-radius:16px}
+            .results-body{padding:20px 18px 28px}
             .qb{flex-direction:column-reverse}
-            .b{width:100%;text-align:center}
+            .b{width:100%;text-align:center;justify-content:center}
             .prob li{border-right:3px solid var(--red)}
             .si2{padding:16px 14px}
             .st{padding:18px 12px}
@@ -182,6 +297,9 @@
             .ow{padding:16px 12px 40px}
             .pkg{padding:22px 16px;overflow:hidden;word-wrap:break-word;overflow-wrap:break-word}
             .pkg input{font-size:.82em;padding:10px 12px}
+            .stepper-label{display:none}
+            .stepper-circle{width:36px;height:36px;font-size:.95em}
+            .dot-indicators{order:-1;margin:0 auto;width:100%}
         }
     </style>
 </head>
@@ -258,6 +376,31 @@
 <div class="ov" id="qo">
 <div class="ow">
     <div class="oc"><button onclick="CQ()">&#x2715; סגור</button></div>
+
+    <!-- STEPPER -->
+    <div class="stepper" id="quizStepper">
+        <div class="stepper-step current" id="step1">
+            <div class="stepper-circle">&#x1F3E2;</div>
+            <div class="stepper-label">העסק</div>
+        </div>
+        <div class="stepper-line"><div class="stepper-line-fill" id="sline1" style="width:0"></div></div>
+        <div class="stepper-step future" id="step2">
+            <div class="stepper-circle">&#x1F4CA;</div>
+            <div class="stepper-label">מידע</div>
+        </div>
+        <div class="stepper-line"><div class="stepper-line-fill" id="sline2" style="width:0"></div></div>
+        <div class="stepper-step future" id="step3">
+            <div class="stepper-circle">&#x1F517;</div>
+            <div class="stepper-label">שימוש</div>
+        </div>
+        <div class="stepper-line"><div class="stepper-line-fill" id="sline3" style="width:0"></div></div>
+        <div class="stepper-step future" id="step4">
+            <div class="stepper-circle">&#x2713;</div>
+            <div class="stepper-label">סטטוס</div>
+        </div>
+    </div>
+
+    <!-- Hidden original progress bar for JS compatibility -->
     <div class="qp"><div class="qpf" id="qpf" style="width:0"></div></div>
 
     <!-- Q1 -->
@@ -274,68 +417,177 @@
     <div class="qc" id="q2">
         <div class="qt">איזה מידע אתם אוספים?</div>
         <div class="qs">סמנו הכל — באתר, אקסל, CRM, טלפון, וואטסאפ</div>
-        <div class="fg"><label>פרטים מזהים</label><div class="ch" id="gI"><div class="ci" onclick="T(this)" data-v="name">שם</div><div class="ci" onclick="T(this)" data-v="id">ת.ז.</div><div class="ci" onclick="T(this)" data-v="phone">טלפון</div><div class="ci" onclick="T(this)" data-v="email">אימייל</div><div class="ci" onclick="T(this)" data-v="address">כתובת</div><div class="ci" onclick="T(this)" data-v="dob">תאריך לידה</div><div class="ci" onclick="T(this)" data-v="photo">תמונה</div></div></div>
-        <div class="fg"><label>מידע רגיש <span class="w">חשיפה גבוהה</span></label><div class="ch" id="gS"><div class="ci" onclick="T(this)" data-v="cc"><span class="w">!</span>כרטיס אשראי</div><div class="ci" onclick="T(this)" data-v="bank"><span class="w">!</span>חשבון בנק</div><div class="ci" onclick="T(this)" data-v="income"><span class="w">!</span>הכנסה / מצב כלכלי</div><div class="ci" onclick="T(this)" data-v="medical"><span class="w">!</span>מידע רפואי</div><div class="ci" onclick="T(this)" data-v="genetic"><span class="w">!</span>מידע גנטי</div><div class="ci" onclick="T(this)" data-v="bio"><span class="w">!</span>ביומטרי (טביעת אצבע, פנים, קול)</div><div class="ci" onclick="T(this)" data-v="location"><span class="w">!</span>נתוני מיקום</div><div class="ci" onclick="T(this)" data-v="comms"><span class="w">!</span>תקשורת אישית</div><div class="ci" onclick="T(this)" data-v="opinions"><span class="w">!</span>דעות / אמונות / דת</div><div class="ci" onclick="T(this)" data-v="sexual"><span class="w">!</span>נטייה מינית</div><div class="ci" onclick="T(this)" data-v="ethnic"><span class="w">!</span>מוצא אתני</div><div class="ci" onclick="T(this)" data-v="minors"><span class="w">!</span>מידע על קטינים</div><div class="ci" onclick="T(this)" data-v="criminal"><span class="w">!</span>הרשעות / חקירות</div></div></div>
-        <div class="fg"><label>מאיפה אוספים?</label><div class="ch" id="gR"><div class="ci" onclick="T(this)" data-v="website">אתר</div><div class="ci" onclick="T(this)" data-v="whatsapp">וואטסאפ</div><div class="ci" onclick="T(this)" data-v="app">אפליקציה</div><div class="ci" onclick="T(this)" data-v="crm">CRM</div><div class="ci" onclick="T(this)" data-v="cameras">מצלמות</div><div class="ci" onclick="T(this)" data-v="excel">אקסל / גיליונות</div><div class="ci" onclick="T(this)" data-v="social">רשתות חברתיות</div><div class="ci" onclick="T(this)" data-v="phone">טלפון</div><div class="ci" onclick="T(this)" data-v="forms">טפסים / דפדפוסט</div></div></div>
-        <div class="qb"><button class="b bb" onclick="GQ(1)">חזרה</button><button class="b bn" onclick="GQ(3)">המשך</button></div>
+
+        <div class="fg"><label>סוגי מידע</label>
+            <!-- Category: Identifying -->
+            <div class="cat-header">&#x1F464; פרטים מזהים</div>
+            <div class="ch" id="gI">
+                <div class="ci" onclick="T(this)" data-v="name"><span class="chip-check">&#x2713;</span>שם</div>
+                <div class="ci" onclick="T(this)" data-v="id"><span class="chip-check">&#x2713;</span>ת.ז.</div>
+                <div class="ci" onclick="T(this)" data-v="phone"><span class="chip-check">&#x2713;</span>טלפון</div>
+                <div class="ci" onclick="T(this)" data-v="email"><span class="chip-check">&#x2713;</span>אימייל</div>
+                <div class="ci" onclick="T(this)" data-v="address"><span class="chip-check">&#x2713;</span>כתובת</div>
+                <div class="ci" onclick="T(this)" data-v="dob"><span class="chip-check">&#x2713;</span>תאריך לידה</div>
+                <div class="ci" onclick="T(this)" data-v="photo"><span class="chip-check">&#x2713;</span>תמונה</div>
+            </div>
+
+            <!-- Category: Financial -->
+            <div class="cat-header">&#x1F4B0; פיננסי</div>
+            <div class="ch" id="gS-fin">
+                <div class="ci" onclick="T(this)" data-v="cc"><span class="chip-check">&#x2713;</span>כרטיס אשראי<span class="w">רגיש</span></div>
+                <div class="ci" onclick="T(this)" data-v="bank"><span class="chip-check">&#x2713;</span>חשבון בנק<span class="w">רגיש</span></div>
+                <div class="ci" onclick="T(this)" data-v="income"><span class="chip-check">&#x2713;</span>הכנסה / מצב כלכלי<span class="w">רגיש</span></div>
+            </div>
+
+            <!-- Category: Health -->
+            <div class="cat-header">&#x1F3E5; בריאות</div>
+            <div class="ch" id="gS-health">
+                <div class="ci" onclick="T(this)" data-v="medical"><span class="chip-check">&#x2713;</span>מידע רפואי<span class="w">רגיש</span></div>
+                <div class="ci" onclick="T(this)" data-v="genetic"><span class="chip-check">&#x2713;</span>מידע גנטי<span class="w">רגיש</span></div>
+            </div>
+
+            <!-- Category: Biometric -->
+            <div class="cat-header">&#x1F590; ביומטרי</div>
+            <div class="ch" id="gS-bio">
+                <div class="ci" onclick="T(this)" data-v="bio"><span class="chip-check">&#x2713;</span>ביומטרי (טביעת אצבע, פנים, קול)<span class="w">רגיש</span></div>
+            </div>
+
+            <!-- Category: Behavioral -->
+            <div class="cat-header">&#x1F310; התנהגותי</div>
+            <div class="ch" id="gS-behav">
+                <div class="ci" onclick="T(this)" data-v="location"><span class="chip-check">&#x2713;</span>נתוני מיקום<span class="w">רגיש</span></div>
+                <div class="ci" onclick="T(this)" data-v="comms"><span class="chip-check">&#x2713;</span>תקשורת אישית<span class="w">רגיש</span></div>
+            </div>
+
+            <!-- Category: Opinions & Status -->
+            <div class="cat-header">&#x1F4BC; דעות ומעמד</div>
+            <div class="ch" id="gS-opin">
+                <div class="ci" onclick="T(this)" data-v="opinions"><span class="chip-check">&#x2713;</span>דעות / דת / מוצא<span class="w">רגיש</span></div>
+                <div class="ci" onclick="T(this)" data-v="sexual"><span class="chip-check">&#x2713;</span>נטייה מינית<span class="w">רגיש</span></div>
+                <div class="ci" onclick="T(this)" data-v="ethnic"><span class="chip-check">&#x2713;</span>מוצא אתני<span class="w">רגיש</span></div>
+                <div class="ci" onclick="T(this)" data-v="minors"><span class="chip-check">&#x2713;</span>קטינים<span class="w">רגיש</span></div>
+                <div class="ci" onclick="T(this)" data-v="criminal"><span class="chip-check">&#x2713;</span>הרשעות / חקירות<span class="w">רגיש</span></div>
+            </div>
+        </div>
+
+        <!-- Hidden original gS container for JS S('gS') compatibility -->
+        <div id="gS" style="display:none"></div>
+
+        <div class="fg"><label>מאיפה אוספים?</label>
+            <div class="ch source-pills" id="gR">
+                <div class="ci" onclick="T(this)" data-v="website">אתר</div>
+                <div class="ci" onclick="T(this)" data-v="whatsapp">וואטסאפ</div>
+                <div class="ci" onclick="T(this)" data-v="app">אפליקציה</div>
+                <div class="ci" onclick="T(this)" data-v="crm">CRM</div>
+                <div class="ci" onclick="T(this)" data-v="cameras">מצלמות</div>
+                <div class="ci" onclick="T(this)" data-v="excel">אקסל / גיליונות</div>
+                <div class="ci" onclick="T(this)" data-v="social">רשתות חברתיות</div>
+                <div class="ci" onclick="T(this)" data-v="phone">טלפון</div>
+                <div class="ci" onclick="T(this)" data-v="forms">טפסים / דפדפוסט</div>
+            </div>
+        </div>
+
+        <div class="qb">
+            <button class="b bb" onclick="GQ(1)">חזרה</button>
+            <div class="dot-indicators"><div class="dot dot-completed"></div><div class="dot dot-current"></div><div class="dot"></div><div class="dot"></div></div>
+            <button class="b bn" onclick="GQ(3)">המשך</button>
+        </div>
     </div>
 
     <!-- Q3 -->
     <div class="qc" id="q3">
         <div class="qt">מה אתם עושים עם המידע?</div>
-        <div class="fg"><label>למה אתם אוספים מידע?</label><div class="ch" id="gPurpose"><div class="ci" onclick="T(this)" data-v="service">מתן שירות / ביצוע עסקה</div><div class="ci" onclick="T(this)" data-v="leads">ניהול לידים / חזרה ללקוח</div><div class="ci" onclick="T(this)" data-v="crm_use">ניהול מאגר לקוחות (CRM)</div><div class="ci" onclick="T(this)" data-v="legal">חובה חוקית (חשבוניות, דיווח)</div><div class="ci" onclick="T(this)" data-v="analytics_use">ניתוח שימוש / שיפור שירות</div><div class="ci" onclick="T(this)" data-v="mkt">שיווק ישיר (SMS, מיילים, שיחות)</div></div></div>
-        <div class="fg"><label>פעילויות מיוחדות</label><div class="ch" id="gA"><div class="ci" onclick="T(this)" data-v="trade">מעבירים/מוכרים מידע לגורמים</div><div class="ci" onclick="T(this)" data-v="monitor">ניטור שוטף (מצלמות, אפליקציה, אנליטיקס)</div><div class="ci" onclick="T(this)" data-v="profile">פרסום ממוקד / פרופיילינג / דירוג</div><div class="ci" onclick="T(this)" data-v="abroad">העברת מידע לחו"ל</div></div></div>
-        <div class="fg"><label>ספקים חיצוניים שמקבלים מידע</label><div class="ch" id="gV"><div class="ci" onclick="T(this)" data-v="cloud">ענן (AWS, Google, Azure)</div><div class="ci" onclick="T(this)" data-v="payment">סליקה (טרנזילה, קארדקום)</div><div class="ci" onclick="T(this)" data-v="analytics">Google Analytics / Tag Manager</div><div class="ci" onclick="T(this)" data-v="pixel">Facebook Pixel / Meta</div><div class="ci" onclick="T(this)" data-v="mail_vendor">דיוור (Mailchimp, Ravmesser)</div><div class="ci" onclick="T(this)" data-v="crm_vendor">CRM (Monday, Salesforce)</div><div class="ci" onclick="T(this)" data-v="outbrain">Outbrain / Taboola</div><div class="ci" onclick="T(this)" data-v="accountant">רו"ח / עו"ד</div></div></div>
+        <div class="fg"><label>למה אתם אוספים מידע?</label><div class="ch" id="gPurpose">
+            <div class="ci" onclick="T(this)" data-v="service"><span class="chip-check">&#x2713;</span>מתן שירות / ביצוע עסקה</div>
+            <div class="ci" onclick="T(this)" data-v="leads"><span class="chip-check">&#x2713;</span>ניהול לידים / חזרה ללקוח</div>
+            <div class="ci" onclick="T(this)" data-v="crm_use"><span class="chip-check">&#x2713;</span>ניהול מאגר לקוחות (CRM)</div>
+            <div class="ci" onclick="T(this)" data-v="legal"><span class="chip-check">&#x2713;</span>חובה חוקית (חשבוניות, דיווח)</div>
+            <div class="ci" onclick="T(this)" data-v="analytics_use"><span class="chip-check">&#x2713;</span>ניתוח שימוש / שיפור שירות</div>
+            <div class="ci" onclick="T(this)" data-v="mkt"><span class="chip-check">&#x2713;</span>שיווק ישיר (SMS, מיילים, שיחות)</div>
+        </div></div>
+        <div class="fg"><label>פעילויות מיוחדות</label><div class="ch" id="gA">
+            <div class="ci" onclick="T(this)" data-v="trade"><span class="chip-check">&#x2713;</span>מעבירים/מוכרים מידע לגורמים</div>
+            <div class="ci" onclick="T(this)" data-v="monitor"><span class="chip-check">&#x2713;</span>ניטור שוטף (מצלמות, אפליקציה, אנליטיקס)</div>
+            <div class="ci" onclick="T(this)" data-v="profile"><span class="chip-check">&#x2713;</span>פרסום ממוקד / פרופיילינג / דירוג</div>
+            <div class="ci" onclick="T(this)" data-v="abroad"><span class="chip-check">&#x2713;</span>העברת מידע לחו"ל</div>
+        </div></div>
+        <div class="fg"><label>ספקים חיצוניים שמקבלים מידע</label><div class="ch" id="gV">
+            <div class="ci" onclick="T(this)" data-v="cloud"><span class="chip-check">&#x2713;</span>ענן (AWS, Google, Azure)</div>
+            <div class="ci" onclick="T(this)" data-v="payment"><span class="chip-check">&#x2713;</span>סליקה (טרנזילה, קארדקום)</div>
+            <div class="ci" onclick="T(this)" data-v="analytics"><span class="chip-check">&#x2713;</span>Google Analytics / Tag Manager</div>
+            <div class="ci" onclick="T(this)" data-v="pixel"><span class="chip-check">&#x2713;</span>Facebook Pixel / Meta</div>
+            <div class="ci" onclick="T(this)" data-v="mail_vendor"><span class="chip-check">&#x2713;</span>דיוור (Mailchimp, Ravmesser)</div>
+            <div class="ci" onclick="T(this)" data-v="crm_vendor"><span class="chip-check">&#x2713;</span>CRM (Monday, Salesforce)</div>
+            <div class="ci" onclick="T(this)" data-v="outbrain"><span class="chip-check">&#x2713;</span>Outbrain / Taboola</div>
+            <div class="ci" onclick="T(this)" data-v="accountant"><span class="chip-check">&#x2713;</span>רו"ח / עו"ד</div>
+        </div></div>
         <div class="fg"><label>אחסון פרטי אשראי</label><div class="tg"><div class="tb" onclick="ST(this,'cc',true)">אנחנו שומרים פרטים אצלנו</div><div class="tb" onclick="ST(this,'cc',false)">סליקה חיצונית בלבד</div></div></div>
-        <div class="qb"><button class="b bb" onclick="GQ(2)">חזרה</button><button class="b bn" onclick="GQ(4)">המשך</button></div>
+        <div class="qb">
+            <button class="b bb" onclick="GQ(2)">חזרה</button>
+            <div class="dot-indicators"><div class="dot dot-completed"></div><div class="dot dot-completed"></div><div class="dot dot-current"></div><div class="dot"></div></div>
+            <button class="b bn" onclick="GQ(4)">המשך</button>
+        </div>
     </div>
 
     <!-- Q4 -->
     <div class="qc" id="q4">
         <div class="qt">מה כבר מסודר?</div>
         <div class="qs">סמנו מה שקיים. אם הזנתם כתובת אתר — הכלי יסרוק ויזהה אוטומטית.</div>
-        <div id="scanStatus" style="display:none;text-align:center;padding:10px;background:var(--bg);border-radius:8px;margin-bottom:12px;font-size:.82em;color:var(--navy)">סורק את האתר שלכם...</div>
-        <div class="ch" id="gE">
-            <div class="ci" onclick="T(this)" data-v="policy">מדיניות פרטיות באתר</div>
-            <div class="ci" onclick="T(this)" data-v="cookies">באנר עוגיות (אישור/דחייה/הגדרות)</div>
-            <div class="ci" onclick="T(this)" data-v="notice">הודעת פרטיות בטפסים</div>
-            <div class="ci" onclick="T(this)" data-v="consent">הסכמה מפורשת למידע רגיש</div>
-            <div class="ci" onclick="T(this)" data-v="delete">נוהל מחיקה / עיון (30 יום)</div>
-            <div class="ci" onclick="T(this)" data-v="security">נוהל אבטחת מידע כתוב</div>
-            <div class="ci" onclick="T(this)" data-v="contracts">הסכמי עיבוד עם ספקים</div>
-            <div class="ci" onclick="T(this)" data-v="optout">מנגנון הסרה מדיוור</div>
-            <div class="ci" onclick="T(this)" data-v="training">הדרכת עובדים</div>
-            <div class="ci" onclick="T(this)" data-v="docs">תיעוד פעילויות עיבוד (Accountability)</div>
-            <div class="ci" onclick="T(this)" data-v="registry">רישום מאגר מידע</div>
-            <div class="ci" onclick="T(this)" data-v="dpo">ממונה הגנת פרטיות (DPO)</div>
+        <div id="scanStatus" style="display:none;text-align:center;padding:10px;background:var(--bg);border-radius:10px;margin-bottom:12px;font-size:.82em;color:var(--navy)">סורק את האתר שלכם...</div>
+        <div class="ch checklist-wrap" id="gE">
+            <div class="ci" onclick="T(this)" data-v="policy"><span class="chip-check">&#x2713;</span>מדיניות פרטיות באתר</div>
+            <div class="ci" onclick="T(this)" data-v="cookies"><span class="chip-check">&#x2713;</span>באנר עוגיות (אישור/דחייה/הגדרות)</div>
+            <div class="ci" onclick="T(this)" data-v="notice"><span class="chip-check">&#x2713;</span>הודעת פרטיות בטפסים</div>
+            <div class="ci" onclick="T(this)" data-v="consent"><span class="chip-check">&#x2713;</span>הסכמה מפורשת למידע רגיש</div>
+            <div class="ci" onclick="T(this)" data-v="delete"><span class="chip-check">&#x2713;</span>נוהל מחיקה / עיון (30 יום)</div>
+            <div class="ci" onclick="T(this)" data-v="security"><span class="chip-check">&#x2713;</span>נוהל אבטחת מידע כתוב</div>
+            <div class="ci" onclick="T(this)" data-v="contracts"><span class="chip-check">&#x2713;</span>הסכמי עיבוד עם ספקים</div>
+            <div class="ci" onclick="T(this)" data-v="optout"><span class="chip-check">&#x2713;</span>מנגנון הסרה מדיוור</div>
+            <div class="ci" onclick="T(this)" data-v="training"><span class="chip-check">&#x2713;</span>הדרכת עובדים</div>
+            <div class="ci" onclick="T(this)" data-v="docs"><span class="chip-check">&#x2713;</span>תיעוד פעילויות עיבוד (Accountability)</div>
+            <div class="ci" onclick="T(this)" data-v="registry"><span class="chip-check">&#x2713;</span>רישום מאגר מידע</div>
+            <div class="ci" onclick="T(this)" data-v="dpo"><span class="chip-check">&#x2713;</span>ממונה הגנת פרטיות (DPO)</div>
         </div>
-        <div class="qb"><button class="b bb" onclick="GQ(3)">חזרה</button><button class="b bn" onclick="RUN()">קבלו אבחון</button></div>
+        <div class="info-box">&#x1F4A1; כנות = הגנה: ככל שתסמנו מה חסר — האבחון יהיה מדויק יותר.</div>
+        <div class="qb">
+            <button class="b bb" onclick="GQ(3)">חזרה</button>
+            <div class="dot-indicators"><div class="dot dot-completed"></div><div class="dot dot-completed"></div><div class="dot dot-completed"></div><div class="dot dot-current"></div></div>
+            <button class="b bn" onclick="RUN()">קבלו אבחון</button>
+        </div>
     </div>
 
     <!-- RESULTS -->
     <div class="rc" id="res">
-        <div class="rt" id="rT"><div class="rs" id="rS"></div><div class="rl" id="rL"></div><div class="rsu" id="rU"></div></div>
-        <div class="db" id="dB"></div>
-        <div id="fnd"></div>
-        <div id="pkgArea"></div>
-
-        <!-- DISCLAIMER -->
-        <div style="margin-top:18px;padding:16px;background:#f9f7f4;border:1px solid var(--bd);border-radius:10px">
-            <details>
-                <summary style="font-size:.78em;font-weight:600;color:var(--navy);cursor:pointer">⚖️ הבהרה משפטית חשובה — לחצו לקריאה</summary>
-                <div style="margin-top:10px;font-size:.72em;color:var(--mt);line-height:1.7">
-                    <p style="margin-bottom:8px"><strong style="color:var(--tx)">הערכה כללית בלבד</strong> — הכלי מספק הערכה ראשונית וכללית בלבד של עמידה בתיקון 13 לחוק הגנת הפרטיות, התשמ"א-1981. התוצאות מבוססות על מידע חלקי שהוזן ו/או נסרק באופן אוטומטי, ואינן מהוות בדיקה מקיפה או מלאה של מכלול החובות החלות על הארגון.</p>
-                    <p style="margin-bottom:8px"><strong style="color:var(--tx)">אינו מהווה ייעוץ משפטי</strong> — השימוש בכלי אינו מהווה ייעוץ משפטי, חוות דעת, או המלצה מקצועית מכל סוג שהוא. אין להסתמך על התוצאות כתחליף לייעוץ משפטי פרטני מעורך דין או מבעל מקצוע מתאים.</p>
-                    <p style="margin-bottom:8px"><strong style="color:var(--tx)">אין יחסי עורך דין–לקוח</strong> — השימוש בכלי אינו יוצר יחסי עורך דין–לקוח בין המשתמש למשרד עו"ד אלון אלישע. יחסים כאלה נוצרים רק בהסכם ייצוג חתום ומפורש.</p>
-                    <p style="margin-bottom:8px"><strong style="color:var(--tx)">התאמה מדויקת — רק מול בעל מקצוע</strong> — רק פנייה ישירה ושירות מול עורך דין או בעל מקצוע מתאים בתחום הגנת הפרטיות תיתן התאמה מדויקת, מלאה ותקפה לצרכי הארגון ולדרישות החוק.</p>
-                    <p style="margin-bottom:8px"><strong style="color:var(--tx)">הגבלת אחריות מוחלטת</strong> — המשרד, עובדיו ונציגיו אינם אחראים, בשום מקרה ובשום נסיבות, לכל נזק ישיר, עקיף, תוצאתי, מיוחד, עונשי או אגבי, לרבות אובדן רווחים, פגיעה במוניטין, קנסות, עיצומים כספיים, או כל הפסד אחר, הנובע או הקשור לשימוש בכלי, להסתמכות על תוצאותיו, או לאי-שימוש בייעוץ משפטי פרטני.</p>
-                    <p style="margin-bottom:8px"><strong style="color:var(--tx)">שיפוי</strong> — המשתמש מתחייב לשפות את המשרד, עובדיו ונציגיו בגין כל תביעה, דרישה, נזק, הפסד, הוצאה או חבות (לרבות שכר טרחת עורך דין) הנובעים מהשימוש בכלי או מהסתמכות על תוצאותיו.</p>
-                    <p><strong style="color:var(--tx)">הסכמה</strong> — עצם השימוש בכלי מהווה הסכמה מלאה ומפורשת לכל האמור לעיל, ל<a href="#" onclick="OM('terms');return false" style="color:var(--navy)">תנאי השימוש</a> ול<a href="#" onclick="OM('priv');return false" style="color:var(--navy)">מדיניות הפרטיות</a>.</p>
-                </div>
-            </details>
+        <div class="rt" id="rT">
+            <div class="rs" id="rS"></div>
+            <div class="rl" id="rL"></div>
+            <div class="rsu" id="rU"></div>
+            <div class="risk-meter" id="riskMeter"><div class="risk-meter-fill" id="riskMeterFill"></div></div>
+            <div class="quick-badges" id="quickBadges"></div>
         </div>
+        <div class="results-body">
+            <div class="db" id="dB"></div>
+            <div id="fnd"></div>
+            <div id="pkgArea"></div>
 
-        <div class="qb" style="margin-top:14px"><button class="b bb" onclick="RST()" style="flex:1">בדיקה חדשה</button></div>
+            <!-- DISCLAIMER -->
+            <div style="margin-top:18px;padding:16px;background:#f9f7f4;border:1px solid var(--bd);border-radius:12px">
+                <details>
+                    <summary style="font-size:.78em;font-weight:600;color:var(--navy);cursor:pointer">&#x2696;&#xFE0F; הבהרה משפטית חשובה — לחצו לקריאה</summary>
+                    <div style="margin-top:10px;font-size:.72em;color:var(--mt);line-height:1.7">
+                        <p style="margin-bottom:8px"><strong style="color:var(--tx)">הערכה כללית בלבד</strong> — הכלי מספק הערכה ראשונית וכללית בלבד של עמידה בתיקון 13 לחוק הגנת הפרטיות, התשמ"א-1981. התוצאות מבוססות על מידע חלקי שהוזן ו/או נסרק באופן אוטומטי, ואינן מהוות בדיקה מקיפה או מלאה של מכלול החובות החלות על הארגון.</p>
+                        <p style="margin-bottom:8px"><strong style="color:var(--tx)">אינו מהווה ייעוץ משפטי</strong> — השימוש בכלי אינו מהווה ייעוץ משפטי, חוות דעת, או המלצה מקצועית מכל סוג שהוא. אין להסתמך על התוצאות כתחליף לייעוץ משפטי פרטני מעורך דין או מבעל מקצוע מתאים.</p>
+                        <p style="margin-bottom:8px"><strong style="color:var(--tx)">אין יחסי עורך דין–לקוח</strong> — השימוש בכלי אינו יוצר יחסי עורך דין–לקוח בין המשתמש למשרד עו"ד אלון אלישע. יחסים כאלה נוצרים רק בהסכם ייצוג חתום ומפורש.</p>
+                        <p style="margin-bottom:8px"><strong style="color:var(--tx)">התאמה מדויקת — רק מול בעל מקצוע</strong> — רק פנייה ישירה ושירות מול עורך דין או בעל מקצוע מתאים בתחום הגנת הפרטיות תיתן התאמה מדויקת, מלאה ותקפה לצרכי הארגון ולדרישות החוק.</p>
+                        <p style="margin-bottom:8px"><strong style="color:var(--tx)">הגבלת אחריות מוחלטת</strong> — המשרד, עובדיו ונציגיו אינם אחראים, בשום מקרה ובשום נסיבות, לכל נזק ישיר, עקיף, תוצאתי, מיוחד, עונשי או אגבי, לרבות אובדן רווחים, פגיעה במוניטין, קנסות, עיצומים כספיים, או כל הפסד אחר, הנובע או הקשור לשימוש בכלי, להסתמכות על תוצאותיו, או לאי-שימוש בייעוץ משפטי פרטני.</p>
+                        <p style="margin-bottom:8px"><strong style="color:var(--tx)">שיפוי</strong> — המשתמש מתחייב לשפות את המשרד, עובדיו ונציגיו בגין כל תביעה, דרישה, נזק, הפסד, הוצאה או חבות (לרבות שכר טרחת עורך דין) הנובעים מהשימוש בכלי או מהסתמכות על תוצאותיו.</p>
+                        <p><strong style="color:var(--tx)">הסכמה</strong> — עצם השימוש בכלי מהווה הסכמה מלאה ומפורשת לכל האמור לעיל, ל<a href="#" onclick="OM('terms');return false" style="color:var(--navy)">תנאי השימוש</a> ול<a href="#" onclick="OM('priv');return false" style="color:var(--navy)">מדיניות הפרטיות</a>.</p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="qb" style="margin-top:14px"><button class="b bb" onclick="RST()" style="flex:1;justify-content:center">בדיקה חדשה</button></div>
+        </div>
     </div>
 </div>
 </div>
@@ -347,17 +599,51 @@ var SUPERSENS=['medical','genetic','bio'];
 
 function OQ(){document.getElementById('qo').classList.add('open');document.body.style.overflow='hidden';GQ(1)}
 function CQ(){document.getElementById('qo').classList.remove('open');document.body.style.overflow=''}
+
+function updateStepper(n){
+    for(var i=1;i<=4;i++){
+        var step=document.getElementById('step'+i);
+        if(!step)continue;
+        step.className='stepper-step';
+        if(i<n)step.className='stepper-step completed';
+        else if(i===n)step.className='stepper-step current';
+        else step.className='stepper-step future';
+    }
+    for(var j=1;j<=3;j++){
+        var line=document.getElementById('sline'+j);
+        if(!line)continue;
+        if(j<n)line.style.width='100%';
+        else line.style.width='0';
+    }
+}
+
 function GQ(n){
     if(n===2){if(!document.getElementById('iType').value){alert('נא לבחור סוג עסק');return}}
     for(var i=1;i<=4;i++)document.getElementById('q'+i).className='qc';
     document.getElementById('res').className='rc';
     document.getElementById('q'+n).className='qc a';
     document.getElementById('qpf').style.width=({1:'10%',2:'30%',3:'55%',4:'80%'}[n]);
+    updateStepper(n);
     document.querySelector('.ow').scrollTo({top:0,behavior:'smooth'});
 }
 function T(e){e.classList.toggle('on')}
 function ST(e,k,v){D[k]=v;e.parentElement.querySelectorAll('.tb').forEach(function(b){b.className='tb'});e.classList.add(v?'y':'n')}
-function S(id){return[...document.querySelectorAll('#'+id+' .on')].map(function(e){return e.dataset.v})}
+
+// Modified S function to handle split sensitive categories
+var _origS_fn=function(id){return[].slice.call(document.querySelectorAll('#'+id+' .on')).map(function(e){return e.dataset.v})};
+function S(id){
+    if(id==='gS'){
+        // Collect from all sensitive sub-categories
+        var result=[];
+        ['gS-fin','gS-health','gS-bio','gS-behav','gS-opin'].forEach(function(subId){
+            [].slice.call(document.querySelectorAll('#'+subId+' .on')).forEach(function(e){
+                result.push(e.dataset.v);
+            });
+        });
+        return result;
+    }
+    return[].slice.call(document.querySelectorAll('#'+id+' .on')).map(function(e){return e.dataset.v});
+}
 
 function Q1NEXT(){
     if(!document.getElementById('iType').value){alert('נא לבחור סוג עסק');return}
@@ -610,22 +896,35 @@ function SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,ve
     for(var i=1;i<=4;i++)document.getElementById('q'+i).className='qc';
     document.getElementById('res').className='rc a';
     document.getElementById('qpf').style.width='100%';
+    updateStepper(5); // All completed
 
-    var cls,label,sub,sc;
-    if(score<=18){cls='good';label='העסק שלך עומד בדרישות החוק';sub='יש כמה המלצות לשיפור — אבל אתה מוגן';sc='color:var(--grn)'}
-    else if(score<=45){cls='mid';label='נמצאו פערים שדורשים טיפול';sub='המצב ניתן לתיקון';sc='color:var(--amb)'}
-    else{cls='bad';label='העסק שלך עלול להיות חשוף';sub='מומלץ לטפל בהקדם';sc='color:var(--red)'}
+    var cls,label,sub,sc,riskCls;
+    if(score<=18){cls='good';label='העסק שלך עומד בדרישות החוק';sub='יש כמה המלצות לשיפור — אבל אתה מוגן';sc='color:#4ade80';riskCls='risk-low'}
+    else if(score<=45){cls='mid';label='נמצאו פערים שדורשים טיפול';sub='המצב ניתן לתיקון';sc='color:#fbbf24';riskCls='risk-mid'}
+    else{cls='bad';label='העסק שלך עלול להיות חשוף';sub='מומלץ לטפל בהקדם';sc='color:#f87171';riskCls='risk-high'}
 
     document.getElementById('rT').className='rt '+cls;
     var rs=document.getElementById('rS');rs.textContent=score+'/100';rs.style.cssText=sc;
     document.getElementById('rL').textContent=label;
     document.getElementById('rU').textContent=sub;
 
+    // Risk meter
+    var meterFill=document.getElementById('riskMeterFill');
+    meterFill.className='risk-meter-fill '+riskCls;
+    setTimeout(function(){meterFill.style.width=score+'%'},100);
+
+    // Quick badges
+    var crits=findings.filter(function(f){return f.t==='c'}),warns=findings.filter(function(f){return f.t==='w'}),oks=findings.filter(function(f){return f.t==='ok'});
+    var badgesHtml='';
+    if(crits.length)badgesHtml+='<span class="quick-badge qb-crit">'+crits.length+' קריטי</span>';
+    if(warns.length)badgesHtml+='<span class="quick-badge qb-warn">'+warns.length+' אזהרות</span>';
+    if(oks.length)badgesHtml+='<span class="quick-badge qb-info">'+oks.length+' תקין</span>';
+    document.getElementById('quickBadges').innerHTML=badgesHtml;
+
     var dv=document.getElementById('dB');
     if(needDPO){dv.className='db req';dv.innerHTML='<b>חובת מינוי ממונה פרטיות (DPO)</b><p>'+dW.join('<br>')+'</p>'}
     else{dv.className='db none';dv.innerHTML='<b>לא נדרש מינוי ממונה</b><p>חלות החובות הכלליות של החוק.</p>'}
 
-    var crits=findings.filter(function(f){return f.t==='c'}),warns=findings.filter(function(f){return f.t==='w'}),oks=findings.filter(function(f){return f.t==='ok'});
     var h='';
     if(crits.length){h+='<div class="fg2"><div class="fg2t c">נדרש טיפול ('+crits.length+')</div>';crits.forEach(function(f){h+=FC(f)});h+='</div>'}
     if(warns.length){h+='<div class="fg2"><div class="fg2t w">לתשומת לב ('+warns.length+')</div>';warns.forEach(function(f){h+=FC(f)});h+='</div>'}
@@ -639,19 +938,19 @@ function SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,ve
     var pkg='';
     if(tier==='basic'){
         pkg='<div class="pkg basic"><h3>חבילה בסיסית</h3><p class="ps">מסמכים מותאמים לעסק שלך · ע"י עו"ד · תוך 24 שעות</p>'+
-        '<div class="pi"><div><span class="v">✓</span> מדיניות פרטיות מותאמת</div><div><span class="v">✓</span> באנר עוגיות (אישור/דחייה/הגדרות)</div><div><span class="v">✓</span> הודעת פרטיות לטפסים</div><div><span class="v">✓</span> טופס בקשת עיון/מחיקה</div><div><span class="v">✓</span> הנחיות הסכמה תקפה</div><div><span class="v">✓</span> צ\'קליסט ציות</div></div>';
+        '<div class="pi"><div><span class="v">&#x2713;</span> מדיניות פרטיות מותאמת</div><div><span class="v">&#x2713;</span> באנר עוגיות (אישור/דחייה/הגדרות)</div><div><span class="v">&#x2713;</span> הודעת פרטיות לטפסים</div><div><span class="v">&#x2713;</span> טופס בקשת עיון/מחיקה</div><div><span class="v">&#x2713;</span> הנחיות הסכמה תקפה</div><div><span class="v">&#x2713;</span> צ\'קליסט ציות</div></div>';
     } else if(tier==='pro'){
         pkg='<div class="pkg pro"><h3>חבילה מורחבת</h3><p class="ps">כל הבסיסית + הסכמי עיבוד + נהלים · ע"י עו"ד</p>'+
-        '<div class="pi"><div><span class="v">✓</span> מדיניות פרטיות מותאמת</div><div><span class="v">✓</span> באנר עוגיות</div><div><span class="v">✓</span> הודעת פרטיות לטפסים</div><div><span class="v">✓</span> טופס בקשת עיון/מחיקה</div><div><span class="v">✓</span> הנחיות הסכמה תקפה</div><div><span class="v">✓</span> צ\'קליסט ציות</div><div><span class="v">✓</span> הסכמי עיבוד מידע עם ספקים</div><div><span class="v">✓</span> נוהל טיפול בבקשות מחיקה</div><div><span class="v">✓</span> הנחיות לדיוור חוקי</div></div>';
+        '<div class="pi"><div><span class="v">&#x2713;</span> מדיניות פרטיות מותאמת</div><div><span class="v">&#x2713;</span> באנר עוגיות</div><div><span class="v">&#x2713;</span> הודעת פרטיות לטפסים</div><div><span class="v">&#x2713;</span> טופס בקשת עיון/מחיקה</div><div><span class="v">&#x2713;</span> הנחיות הסכמה תקפה</div><div><span class="v">&#x2713;</span> צ\'קליסט ציות</div><div><span class="v">&#x2713;</span> הסכמי עיבוד מידע עם ספקים</div><div><span class="v">&#x2713;</span> נוהל טיפול בבקשות מחיקה</div><div><span class="v">&#x2713;</span> הנחיות לדיוור חוקי</div></div>';
     } else {
         pkg='<div class="pkg full"><h3>ליווי מלא</h3><p class="ps">DPO חיצוני + מיפוי מאגרים + הדרכות + ליווי רגולטורי</p>'+
-        '<div class="pi"><div><span class="v">✓</span> כל מה שבחבילה המורחבת</div><div><span class="v">✓</span> מינוי DPO חיצוני</div><div><span class="v">✓</span> מיפוי וסיווג מאגרי מידע</div><div><span class="v">✓</span> סקר סיכונים ותוכנית ציות</div><div><span class="v">✓</span> הדרכת עובדים</div><div><span class="v">✓</span> ליווי מול רשות הפרטיות</div><div><span class="v">✓</span> דיווח תקופתי להנהלה</div><div><span class="v">✓</span> היערכות לאירועי אבטחה</div></div>';
+        '<div class="pi"><div><span class="v">&#x2713;</span> כל מה שבחבילה המורחבת</div><div><span class="v">&#x2713;</span> מינוי DPO חיצוני</div><div><span class="v">&#x2713;</span> מיפוי וסיווג מאגרי מידע</div><div><span class="v">&#x2713;</span> סקר סיכונים ותוכנית ציות</div><div><span class="v">&#x2713;</span> הדרכת עובדים</div><div><span class="v">&#x2713;</span> ליווי מול רשות הפרטיות</div><div><span class="v">&#x2713;</span> דיווח תקופתי להנהלה</div><div><span class="v">&#x2713;</span> היערכות לאירועי אבטחה</div></div>';
     }
 
     pkg+='<input type="text" id="oN" placeholder="שם מלא"><input type="text" id="oP" placeholder="טלפון"><input type="text" id="oE" placeholder="אימייל">';
-    pkg+='<div style="text-align:right;margin:10px 0 6px">';
-    pkg+='<label style="display:flex;align-items:flex-start;gap:6px;font-size:.7em;color:rgba(255,255,255,.45);line-height:1.4;cursor:pointer;margin-bottom:6px"><input type="checkbox" id="ck1" required style="margin-top:2px;flex-shrink:0;width:16px;height:16px"><span style="min-width:0;flex:1">אני מאשר/ת כי הכלי מספק הערכה ראשונית בלבד שאינה מהווה ייעוץ משפטי. אני מסכים/ה ל<a href="#" onclick="event.stopPropagation();OM(\'terms\');return false" style="color:var(--gl)">תנאי השימוש</a> ול<a href="#" onclick="event.stopPropagation();OM(\'priv\');return false" style="color:var(--gl)">מדיניות הפרטיות</a>. *</span></label>';
-    pkg+='<label style="display:flex;align-items:flex-start;gap:6px;font-size:.65em;color:rgba(255,255,255,.3);line-height:1.4;cursor:pointer"><input type="checkbox" id="ck2" style="margin-top:2px;flex-shrink:0;width:16px;height:16px"><span style="min-width:0;flex:1">אני מסכים/ה לקבל עדכונים מקצועיים מהמשרד. (רשות)</span></label>';
+    pkg+='<div class="consent-wrap">';
+    pkg+='<label><input type="checkbox" id="ck1" required><span class="consent-text">אני מאשר/ת כי הכלי מספק הערכה ראשונית בלבד שאינה מהווה ייעוץ משפטי. אני מסכים/ה ל<a href="#" onclick="event.stopPropagation();OM(\'terms\');return false">תנאי השימוש</a> ול<a href="#" onclick="event.stopPropagation();OM(\'priv\');return false">מדיניות הפרטיות</a>. *</span></label>';
+    pkg+='<label><input type="checkbox" id="ck2"><span class="consent-text-secondary">אני מסכים/ה לקבל עדכונים מקצועיים מהמשרד. (רשות)</span></label>';
     pkg+='</div>';
     pkg+='<a class="bbuy" id="buyB" href="#" target="_blank" onclick="BUY(event,\''+tier+'\')">שלחו פרטים</a>';
     pkg+='<div class="alt">מעדיפים לשוחח? <a href="https://wa.me/972549260698" target="_blank">וואטסאפ</a> · <a href="tel:054-9260698">054-9260698</a></div>';
@@ -662,7 +961,13 @@ function SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,ve
     document.querySelector('.ow').scrollTo({top:0,behavior:'smooth'});
 }
 
-function FC(f){return'<div class="fd '+f.t+'"><b>'+f.ti+'</b><p>'+f.d+'</p><div class="lw">'+f.l+'</div></div>'}
+function FC(f){
+    var icon='';
+    if(f.t==='c')icon='<div class="fd-icon">&#x26A0;</div>';
+    else if(f.t==='w')icon='<div class="fd-icon">&#x26A0;</div>';
+    else icon='<div class="fd-icon">&#x2713;</div>';
+    return'<div class="fd '+f.t+'">'+icon+'<b>'+f.ti+'</b><p>'+f.d+'</p><div class="lw">'+f.l+'</div></div>';
+}
 
 function BUY(e,tier){
     var n=document.getElementById('oN').value.trim(),p=document.getElementById('oP').value.trim(),em=document.getElementById('oE').value.trim();
@@ -706,7 +1011,7 @@ function BUY(e,tier){
     }).catch(function(){});
 }
 
-function RST(){for(var i=1;i<=4;i++)document.getElementById('q'+i).className='qc';document.getElementById('res').className='rc';document.querySelectorAll('.ci.on').forEach(function(e){e.classList.remove('on')});document.querySelectorAll('.tb').forEach(function(e){e.className='tb'});D={cc:null};GQ(1)}
+function RST(){for(var i=1;i<=4;i++)document.getElementById('q'+i).className='qc';document.getElementById('res').className='rc';document.querySelectorAll('.ci.on').forEach(function(e){e.classList.remove('on')});document.querySelectorAll('.tb').forEach(function(e){e.className='tb'});D={cc:null};document.getElementById('riskMeterFill').style.width='0';GQ(1)}
 
 // A11y
 function AF(d){FS=Math.min(150,Math.max(80,FS+d));document.documentElement.style.fontSize=FS+'%'}
