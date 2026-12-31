@@ -538,7 +538,7 @@
             <div class="ci" onclick="T(this)" data-v="policy"><span class="chip-check">&#x2713;</span>מדיניות פרטיות באתר</div>
             <div class="ci" onclick="T(this)" data-v="cookies"><span class="chip-check">&#x2713;</span>באנר עוגיות (אישור/דחייה/הגדרות)</div>
             <div class="ci" onclick="T(this)" data-v="notice"><span class="chip-check">&#x2713;</span>הודעת פרטיות בטפסים</div>
-            <div class="ci" onclick="T(this)" data-v="consent"><span class="chip-check">&#x2713;</span>הסכמה מפורשת למידע רגיש</div>
+            <div class="ci" onclick="T(this)" data-v="consent"><span class="chip-check">&#x2713;</span>הסכמה מפורשת למידע בעל רגישות מיוחדת</div>
             <div class="ci" onclick="T(this)" data-v="delete"><span class="chip-check">&#x2713;</span>נוהל מחיקה / עיון (30 יום)</div>
             <div class="ci" onclick="T(this)" data-v="security"><span class="chip-check">&#x2713;</span>נוהל אבטחת מידע כתוב</div>
             <div class="ci" onclick="T(this)" data-v="contracts"><span class="chip-check">&#x2713;</span>הסכמי עיבוד עם ספקים</div>
@@ -716,14 +716,13 @@ function QUICK(scan){
     var hasSens=d.sens.length>0;
     var hasSuper=d.sens.some(function(s){return SUPERSENS.includes(s)});
     var sensCount=d.sens.length;
-    var score=0,findings=[],needDPO=false,dW=[];
+    var score=0,findings=[],needDPO=false,dW=[],maybeDPO=false,mW=[];
 
     // DPO
-    if(type==='public'){needDPO=true;dW.push('גוף ציבורי — ס׳ 17ב1(א)(1)')}
-    if(d.acts.includes('trade')){needDPO=true;dW.push('מסירת/סחר במידע — ס׳ 17ב1(א)(2)')}
-    if(d.acts.includes('monitor')||d.acts.includes('profile')){needDPO=true;dW.push('ניטור שוטף / פרופיילינג — ס׳ 17ב1(א)(3)')}
-    if(['health','finance'].includes(type)&&hasSens){needDPO=true;dW.push('עיבוד מידע רגיש כעיסוק מרכזי — ס׳ 17ב1(א)(4)')}
-    if(hasSens&&(scale==='large'||scale==='xlarge')&&!dW.some(function(r){return r.includes('(4)')})){needDPO=true;dW.push('מידע רגיש בהיקף ניכר — ס׳ 17ב1(א)(4)')}
+    if(type==='public'){needDPO=true;dW.push('גוף ציבורי, ומי שמחזיק בעבורו מידע (ס׳ 17ב1(א)(1))')}
+    if(d.acts.includes('trade')&&(scale==='large'||scale==='xlarge')){maybeDPO=true;mW.push('איסוף מידע לשם מסירה לאחרים (ס׳ 17ב1(א)(2)): חובה רק אם זו המטרה העיקרית של המאגר, ויש בו מידע על יותר מ־10,000 בני אדם')}
+    if(d.acts.includes('monitor')||d.acts.includes('profile')){maybeDPO=true;mW.push('ניטור שוטף ושיטתי בהיקף ניכר (ס׳ 17ב1(א)(3)): כלי מדידה באתר לבדו לא יוצר חובת מינוי. בודקים מה עיקר הפעילות ומה ההיקף')}
+    if(hasSens){var occ=['health','finance'].includes(type),big=(scale==='large'||scale==='xlarge');if(occ&&big){needDPO=true;dW.push('עיבוד מידע בעל רגישות מיוחדת בהיקף ניכר, כעיסוק עיקרי (ס׳ 17ב1(א)(4))')}else if(scale!=='small'){maybeDPO=true;mW.push('מידע בעל רגישות מיוחדת (ס׳ 17ב1(א)(4)): חובה רק אם עיבוד המידע הוא חלק מהעיסוק העיקרי, ובהיקף ניכר')}}
 
     // Score
     if(sensCount>0)score+=Math.min(sensCount*8,30);
@@ -732,11 +731,11 @@ function QUICK(scan){
     if(d.acts.includes('abroad'))score+=8;if(d.acts.length>1)score+=6;
 
     // Findings
-    if(needDPO&&!exist.includes('dpo')){score+=15;findings.push({t:'c',ti:'חובת מינוי ממונה פרטיות (DPO) — לא מונה',d:'תיקון 13 מחייב. בתוקף מ-14.8.2025.',l:dW.join(' | ')})}
+    if(needDPO&&!exist.includes('dpo')){score+=15;findings.push({t:'c',ti:'נראה שחלה חובת מינוי ממונה הגנת פרטיות',d:'לפי הנתונים שהוזנו, נראה שחלה חובת מינוי. מומלץ לבדוק עם עורך דין.',l:dW.join(' | ')})}if(!needDPO&&maybeDPO&&!exist.includes('dpo')){score+=6;findings.push({t:'w',ti:'ייתכן שנדרש ממונה, כדאי לבדוק',d:'לפי הנתונים אי אפשר לקבוע אם חלה חובת מינוי. כדאי לבדוק מה עיקר הפעילות ומה ההיקף.',l:mW.join(' | ')})}
     if(!exist.includes('policy')){score+=14;findings.push({t:'c',ti:'לא נמצאה מדיניות פרטיות באתר',d:'חובה לפרסם מדיניות נגישה: מידע, מטרות, שמירה, העברות, זכויות.',l:'תיקון 13 — פרק 7'})}
     if(!exist.includes('cookies')&&d.vends.length>0){var vList=d.vends.filter(function(v){return v!=='accountant'}).join(', ');score+=10;findings.push({t:'c',ti:'לא נמצא באנר עוגיות',d:'נמצאו '+d.vends.length+' סקריפטים/ספקים חיצוניים ('+vList+') — נדרשת הסכמה מפורשת.',l:'תיקון 13 — פרק 8'})}
     if(!exist.includes('notice')){var notW=hasSens?12:5;score+=notW;findings.push({t:hasSens?'c':'w',ti:'לא נמצאה הודעת פרטיות בטפסים',d:'בכל טופס שאוסף מידע — מומלץ לציין מטרה וזכויות.',l:'סעיף 11 + תיקון 13'})}
-    if(hasSens&&!exist.includes('consent')){score+=14;findings.push({t:'c',ti:'מידע רגיש ללא הסכמה מפורשת',d:'הסכמה פעילה, מדעת, ספציפית, ניתנת לביטול.',l:'סעיף 2(ב) + תיקון 13'})}
+    if(hasSens&&!exist.includes('consent')){score+=14;findings.push({t:'c',ti:'מידע בעל רגישות מיוחדת ללא הסכמה מפורשת',d:'הסכמה פעילה, מדעת, ספציפית, ניתנת לביטול.',l:'סעיף 2(ב) + תיקון 13'})}
     if(!exist.includes('security')){var secW=hasSens?8:3;score+=secW;findings.push({t:hasSens?'c':'w',ti:'נוהל אבטחת מידע',d:'מומלץ — נוהל כתוב, הרשאות, גיבויים.',l:'תקנות אבטחת מידע'})}
     if(d.vends.length&&!exist.includes('contracts')){var cW=d.vends.length>3?10:d.vends.length>1?6:3;score+=cW;findings.push({t:d.vends.length>2?'c':'w',ti:'נמצאו '+d.vends.length+' ספקים חיצוניים ללא הסכמי עיבוד',d:'כל ספק שמקבל מידע חייב הסכם: סודיות, איסור שימוש חורג, מחיקה.',l:'תיקון 13 — פרק 10'})}
     if(!exist.includes('delete')){score+=3;findings.push({t:'w',ti:'נוהל בקשות עיון/מחיקה',d:'30 יום לטפל בבקשה.',l:'סעיפים 13-14'})}
@@ -751,8 +750,10 @@ function QUICK(scan){
 
     score=Math.min(score,100);
     var tier='basic';
-    if(needDPO||hasSuper||(hasSens&&(scale==='large'||scale==='xlarge')))tier='full';
+    if(needDPO||maybeDPO||hasSuper||(hasSens&&(scale==='large'||scale==='xlarge')))tier='full';
     else if(d.vends.length>2||d.acts.includes('mkt')||sensCount>2||scale==='medium')tier='pro';
+
+    window._M={maybe:maybeDPO&&!needDPO,why:mW};
 
     SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,d.vends,d.acts);
 }
@@ -841,14 +842,13 @@ function _ANALYZE(scan){
     if(scan._ga&&!vends.includes('analytics'))vends.push('analytics');
     if(scan._pixel&&!vends.includes('pixel'))vends.push('pixel');
     var hasSens=sens.length>0,hasSuper=sens.some(function(s){return SUPERSENS.includes(s)}),sensCount=sens.length;
-    var score=0,findings=[],needDPO=false,dW=[];
+    var score=0,findings=[],needDPO=false,dW=[],maybeDPO=false,mW=[];
 
     // === DPO (Section 17b1) ===
-    if(type==='public'){needDPO=true;dW.push('גוף ציבורי — ס׳ 17ב1(א)(1)')}
-    if(acts.includes('trade')){needDPO=true;dW.push('מסירת/סחר במידע — ס׳ 17ב1(א)(2)')}
-    if(acts.includes('monitor')||acts.includes('profile')){needDPO=true;dW.push('ניטור שוטף / פרופיילינג — ס׳ 17ב1(א)(3)')}
-    if(['health','finance'].includes(type)&&hasSens){needDPO=true;dW.push('עיבוד מידע רגיש כעיסוק מרכזי — ס׳ 17ב1(א)(4)')}
-    if(hasSens&&(scale==='large'||scale==='xlarge')&&!dW.some(function(r){return r.includes('(4)')})){needDPO=true;dW.push('מידע רגיש בהיקף ניכר — ס׳ 17ב1(א)(4)')}
+    if(type==='public'){needDPO=true;dW.push('גוף ציבורי, ומי שמחזיק בעבורו מידע (ס׳ 17ב1(א)(1))')}
+    if(acts.includes('trade')&&(scale==='large'||scale==='xlarge')){maybeDPO=true;mW.push('איסוף מידע לשם מסירה לאחרים (ס׳ 17ב1(א)(2)): חובה רק אם זו המטרה העיקרית של המאגר, ויש בו מידע על יותר מ־10,000 בני אדם')}
+    if(acts.includes('monitor')||acts.includes('profile')){maybeDPO=true;mW.push('ניטור שוטף ושיטתי בהיקף ניכר (ס׳ 17ב1(א)(3)): כלי מדידה באתר לבדו לא יוצר חובת מינוי. בודקים מה עיקר הפעילות ומה ההיקף')}
+    if(hasSens){var occ=['health','finance'].includes(type),big=(scale==='large'||scale==='xlarge');if(occ&&big){needDPO=true;dW.push('עיבוד מידע בעל רגישות מיוחדת בהיקף ניכר, כעיסוק עיקרי (ס׳ 17ב1(א)(4))')}else if(scale!=='small'){maybeDPO=true;mW.push('מידע בעל רגישות מיוחדת (ס׳ 17ב1(א)(4)): חובה רק אם עיבוד המידע הוא חלק מהעיסוק העיקרי, ובהיקף ניכר')}}
 
     // === SCORING ===
     if(sensCount>0)score+=Math.min(sensCount*8,30);
@@ -858,11 +858,11 @@ function _ANALYZE(scan){
     if(D.cc)score+=12;
 
     // === FINDINGS ===
-    if(needDPO&&!exist.includes('dpo')){score+=15;findings.push({t:'c',ti:'חובת מינוי ממונה פרטיות (DPO) — לא מונה',d:'תיקון 13 מחייב. בתוקף מ-14.8.2025. אי-מינוי = הפרה עצמאית + עיצום כספי.',l:dW.join(' | ')})}
+    if(needDPO&&!exist.includes('dpo')){score+=15;findings.push({t:'c',ti:'נראה שחלה חובת מינוי ממונה הגנת פרטיות',d:'לפי הנתונים שהוזנו, נראה שחלה חובת מינוי. מומלץ לבדוק עם עורך דין.',l:dW.join(' | ')})}if(!needDPO&&maybeDPO&&!exist.includes('dpo')){score+=6;findings.push({t:'w',ti:'ייתכן שנדרש ממונה, כדאי לבדוק',d:'לפי הנתונים אי אפשר לקבוע אם חלה חובת מינוי. כדאי לבדוק מה עיקר הפעילות ומה ההיקף.',l:mW.join(' | ')})}
     if(hasUrl&&!exist.includes('policy')){score+=14;findings.push({t:'c',ti:'אין מדיניות פרטיות באתר',d:'חובה לפרסם מדיניות נגישה: מידע נאסף, מטרות, משך שמירה, למי מועבר, זכויות המשתמש, דרכי יצירת קשר.',l:'תיקון 13 — פרק 7'})}
     if(hasUrl&&!exist.includes('cookies')&&(vends.includes('analytics')||vends.includes('pixel')||vends.includes('outbrain'))){score+=10;findings.push({t:'c',ti:'אין באנר עוגיות',d:'עוגיות לא חיוניות (אנליטיקס, פרסום, Pixel) דורשות הסכמה מפורשת — כפתור אישור, דחייה, והגדרות לפי קטגוריות.',l:'תיקון 13 — פרק 8'})}
     if(!exist.includes('notice')){var notW=hasSens?12:5;score+=notW;findings.push({t:hasSens?'c':'w',ti:'אין הודעת פרטיות בנקודות איסוף',d:'בכל טופס שאוסף מידע — מומלץ לציין: מטרה, למי יימסר, זכויות.',l:'סעיף 11 + תיקון 13 — פרק 9'})}
-    if(hasSens&&!exist.includes('consent')){score+=14;findings.push({t:'c',ti:'מידע רגיש ללא הסכמה מפורשת',d:'הסכמה חייבת להיות: פעילה (לא מסומנת מראש), מדעת (הסבר מה נאסף ולמה), ספציפית, וניתנת לביטול בכל עת.',l:'סעיף 2(ב) + תיקון 13 — פרק 6'})}
+    if(hasSens&&!exist.includes('consent')){score+=14;findings.push({t:'c',ti:'מידע בעל רגישות מיוחדת ללא הסכמה מפורשת',d:'הסכמה חייבת להיות: פעילה (לא מסומנת מראש), מדעת (הסבר מה נאסף ולמה), ספציפית, וניתנת לביטול בכל עת.',l:'סעיף 2(ב) + תיקון 13 — פרק 6'})}
     if(D.cc){score+=5;findings.push({t:'c',ti:'אחסון פרטי אשראי — סיכון גבוה',d:'אחסון פרטי כרטיס אצלך = חובת PCI DSS + הצפנה + בקרות גישה. מומלץ מאוד לעבור לסליקה חיצונית.',l:'תיקון 13 — מידע פיננסי כרגישות מיוחדת'})}
     // נהלים פנימיים — משקל נמוך יותר, סוג warning לא critical
     if(!exist.includes('security')){var secW=hasSens||scale!=='small'?8:3;score+=secW;findings.push({t:hasSens?'c':'w',ti:'אין נוהל אבטחת מידע כתוב',d:'נדרש נוהל כתוב, מסמך הגדרות מאגר, הרשאות גישה, גיבויים.',l:'תקנות אבטחת מידע, התשע"ז-2017'})}
@@ -872,7 +872,7 @@ function _ANALYZE(scan){
     if(!exist.includes('docs')){score+=2;findings.push({t:'w',ti:'מומלץ לתעד פעילויות עיבוד',d:'תיעוד החלטות, הסכמות, אירועים — הגנה בביקורת.',l:'תיקון 13 — Accountability'})}
     if(!exist.includes('training')&&(scale!=='small'||hasSens)){score+=2;findings.push({t:'w',ti:'מומלץ לבצע הדרכת עובדים',d:'עובדים עם גישה למידע — הדרכה תקופתית.',l:'תקנה 7'})}
     if(acts.includes('abroad')){findings.push({t:'w',ti:'העברת מידע לחו"ל',d:'מותר רק למדינות עם הגנה מקבילה (white list) או באמצעות הסכם חוזי.',l:'תיקון 13'})}
-    if((scale==='xlarge'&&hasSens)||type==='public'||acts.includes('trade')){if(!exist.includes('registry'))findings.push({t:'w',ti:'ייתכן שנדרש רישום מאגר מידע',d:'מאגר ציבורי, מאגר למסירת מידע, או מידע רגיש על 100K+ — עלול לחייב רישום.',l:'תיקון 13 — פרק 18'})}
+    if((scale==='xlarge'&&hasSens)||type==='public'||acts.includes('trade')){if(!exist.includes('registry'))findings.push({t:'w',ti:'ייתכן שנדרש רישום מאגר מידע',d:'מאגר ציבורי, מאגר למסירת מידע, או מידע בעל רגישות מיוחדת על 100K+ — עלול לחייב רישום.',l:'תיקון 13 — פרק 18'})}
 
     // OK
     if(exist.includes('policy'))findings.push({t:'ok',ti:'מדיניות פרטיות קיימת',d:'ודא עדכון לתיקון 13.',l:'תיקון 13'});
@@ -886,8 +886,10 @@ function _ANALYZE(scan){
 
     // === DETERMINE TIER ===
     var tier='basic';
-    if(needDPO||hasSuper||(hasSens&&(scale==='large'||scale==='xlarge')))tier='full';
+    if(needDPO||maybeDPO||hasSuper||(hasSens&&(scale==='large'||scale==='xlarge')))tier='full';
     else if(vends.length>2||acts.includes('mkt')||sensCount>2||scale==='medium')tier='pro';
+
+    window._M={maybe:maybeDPO&&!needDPO,why:mW};
 
     SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,vends,acts);
 }
@@ -922,7 +924,8 @@ function SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,ve
     document.getElementById('quickBadges').innerHTML=badgesHtml;
 
     var dv=document.getElementById('dB');
-    if(needDPO){dv.className='db req';dv.innerHTML='<b>חובת מינוי ממונה פרטיות (DPO)</b><p>'+dW.join('<br>')+'</p>'}
+    if(needDPO){dv.className='db req';dv.innerHTML='<b>נראה שחלה חובת מינוי ממונה הגנת פרטיות</b><p>'+dW.join('<br>')+'</p>'}
+    else if(window._M&&window._M.maybe){dv.className='db';dv.innerHTML='<b>ייתכן שנדרש ממונה, כדאי לבדוק</b><p>'+window._M.why.join('<br>')+'<br><em style="font-size:.9em;opacity:.7">אינדיקציה ראשונית. מומלץ לוודא עם עורך דין.</em></p>'}
     else{dv.className='db none';dv.innerHTML='<b>לא נדרש מינוי ממונה</b><p>חלות החובות הכלליות של החוק.</p>'}
 
     var h='';
@@ -957,7 +960,7 @@ function SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,ve
     pkg+='<div class="g">עו"ד אלון אלישע · מסמכים מותאמים אישית · ללא התחייבות</div></div>';
 
     pa.innerHTML=pkg;
-    window._R={score:score,crits:crits.length,warns:warns.length,needDPO:needDPO,dpoWhy:dW.join('; '),url:url,type:type,tier:tier,scale:scale};
+    window._R={score:score,crits:crits.length,warns:warns.length,needDPO:needDPO,dpoWhy:dW.join('; '),maybeDPO:!!(window._M&&window._M.maybe),maybeWhy:(window._M?window._M.why.join('; '):''),url:url,type:type,tier:tier,scale:scale};
     document.querySelector('.ow').scrollTo({top:0,behavior:'smooth'});
 }
 
